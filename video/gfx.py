@@ -139,7 +139,7 @@ def doua(c,t,d,T):
         c.set_dash([1400*q,2000]); c.set_source_rgba(*col,.9); c.set_line_width(9); c.stroke(); c.set_dash([])
     line(c,W/2,300,W/2,640,INK,.25,2,eo(t/.6))
 def turcia(c,t,d,T):
-    a=eo(t/.35); u=eo(t/d); P=cam((-25,34),16.6+.6*u); harta(c,P,"larg",{"CUB":ORG,"TUR":(.45,.70,.92)},a); p0=P(*HAV); p1=P(32.8,39.9); e=arc(c,p0,p1,eo(pr(t,.2,1.3)),190,INK,6); jet(c,e[0],e[1],1.2,.25*(1 if t>1.2 else -1),INK,1) if t<1.5 else None; text(c,"CUBA",p0[0]+10,p0[1]+90,70,ORG,a,B,"c",3); text(c,"TURCIA",p1[0],p1[1]+110,90,(.45,.70,.92),eo(pr(t,1.2,.35)),B,"c",4); text(c,"exil sau soarta lui Maduro, potrivit New York Times",W/2,H-90,48,INK,eo(pr(t,.9,.4)),MD,"c",1)
+    a=eo(t/.35); u=eo(t/d); P=cam((-25,34),16.6+.6*u); harta(c,P,"larg",{"CUB":ORG,"TUR":(.45,.70,.92)},a); p0=P(*HAV); p1=P(32.8,39.9); e=arc(c,p0,p1,eo(pr(t,.2,1.3)),190,INK,6); jet(c,e[0],e[1],1.2,.25*(1 if t>1.2 else -1),INK,1) if t<1.5 else None; text(c,"CUBA",p0[0]+10,p0[1]+90,70,ORG,a,B,"c",3); text(c,"TURCIA",W-60,p1[1]+120,90,(.45,.70,.92),eo(pr(t,1.2,.35)),B,"r",4); text(c,"exil sau soarta lui Maduro, potrivit New York Times",W/2,H-90,48,INK,eo(pr(t,.9,.4)),MD,"c",1)
 def basme(c,t,d,T): q=at(T,"d4","Basme",2.4); text(c,"Carlos Fernández de Cossío" if 0 else "Ministru adjunct de externe, Havana",W/2,350,54,GREY,eo(t/.3),MD,"c",1); text(c,"„BASME”",W/2,640,330,ORG,eo(pr(t,q-.08,.25)),B,"c",6)
 def putine(c,t,d,T):
     q=at(T,"d8","puține",2.6); a=eo(t/.3); k=eo(pr(t,q-.1,.7))
