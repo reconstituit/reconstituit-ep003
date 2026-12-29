@@ -197,6 +197,17 @@ def end2(c,t,d,T):
     rect(c,250,360,800,450,(0,0,0),.45*a); rect(c,250,360,800,450,INK,.55*a,3); text(c,"URMĂTORUL DOSAR",650,860,46,INK,a,SB,"c",3)
     circ(c,1430,585,172,(0,0,0),.45*a); circ(c,1430,585,172,ORG,a,5); text(c,"ABONEAZĂ-TE",1430,860,46,ORG,a,SB,"c",3)
 BG=dict(ceas="a_order",harta_port="",cifre="e_fighters",inapoi="c_strait",venezuela="",petrol="",satelit="@lumini",satelit2="b_dark",d300="c_file",km150="",cuvinte="c_strait",doua="d_hearing",turcia="",basme="a_phone",putine="f_boats",trei="d_xmas",cisterne="",ordin="a_order",distanta="",bomba="f35_a",impact="",m20="e_crack",lipsa="f_lens",raza="",aproape="",ex1="g_ware",ex2="b_valve",ex3="amb_n",ex4="d_podium",cercuri="g_files",end2="c_strait")
+# ---- graficele pentru replicile în plus și cap. 8
+def golful(c,t,d,T):
+    u=eo(t/d); a=eo(t/.35); P=cam((-81.6,22.9-.35*u),205+40*u); harta(c,P,"apr",{"CUB":(.95,.62,.30),"USA":(.36,.52,.68)},a); x,y=P(-81.19,22.07); k=eo(pr(t,.6,.4))
+    for i in range(2): v=(t*.6-i*.5); circ(c,x,y,16+120*(v%1),RED,.6*(1-v%1)*k,4) if v>0 else None
+    pin(c,x,y,t-.4,RED,12); line(c,x,y+18,x,y+150,INK,.7*k,3); text(c,"GOLFUL PORCILOR",x-40,y+250,110,INK,k,B,"c",2); text(c,"aprilie 1961",x-40,y+318,58,ORG,eo(pr(t,.9,.3)),SB,"c",1); lbl(c,P,*HAV,"Havana",t,z=44,al="r",r=8); schema(c,a)
+def aeroporturi(c,t,d,T): big(c,"9",560,690,520,t,.1,ORG); text(c,"AEROPORTURI",880,520,150,INK,eo(pr(t,.35,.3)),B,tr=3); text(c,"fără combustibil pentru avioane",884,600,62,INK,eo(pr(t,.6,.3)),MD); text(c,"din 10 februarie 2026",884,672,44,GREY,eo(pr(t,.8,.3)),MD)
+def congres(c,t,d,T):
+    a=eo(t/.3); x0,x1=260,W-260; y=560; p=eo(pr(t,.2,1.1)); line(c,x0,y,x1,y,INK,.35*a,5); line(c,x0,y,x0+(x1-x0)*p,y,ORG,a,8)
+    circ(c,x0,y,15,RED,a); circ(c,x1,y,15,INK,eo(pr(t,1.2,.2)))
+    for i in range(1,6): circ(c,x0+(x1-x0)*i/6,y,6,INK,.6*a)
+    text(c,"28 DECEMBRIE",x0-30,y-64,84,INK,a,B,tr=2); text(c,"atacul",x0-28,y+84,56,RED,a,SB); text(c,"3 IANUARIE",x1+30,y-64,84,INK,eo(pr(t,1.1,.3)),B,"r",2); text(c,"Congres nou",x1+28,y+84,56,ORG,eo(pr(t,1.25,.3)),SB,"r"); text(c,"6 ZILE",W/2,y-150,190,INK,eo(pr(t,1.5,.3)),B,"c",4)
 # ================== suprapuneri
 def over(c,s,t,d,T):
     o=s["o"]
