@@ -50,8 +50,8 @@ def foc():
     c=nod(nt,"ShaderNodeVectorMath",operation="SUBTRACT"); c.name="C"; nt.links.new(g.outputs["Position"],c.inputs[0]); s=nod(nt,"ShaderNodeVectorMath",operation="DIVIDE"); s.name="Rz"; nt.links.new(c.outputs[0],s.inputs[0]); ln=nod(nt,"ShaderNodeVectorMath",operation="LENGTH"); nt.links.new(s.outputs[0],ln.inputs[0])
     n1=nod(nt,"ShaderNodeTexNoise",noise_dimensions="4D"); n1.name="N"; n1.inputs["Scale"].default_value=.17; n1.inputs["Detail"].default_value=7; n1.inputs["Roughness"].default_value=.62; nt.links.new(c.outputs[0],n1.inputs["Vector"])
     a=nod(nt,"ShaderNodeMath",operation="MULTIPLY_ADD"); a.inputs[1].default_value=-1.9; a.inputs[2].default_value=1.95; nt.links.new(n1.outputs[0],a.inputs[0]); d=nod(nt,"ShaderNodeMath",operation="SUBTRACT"); nt.links.new(a.outputs[0],d.inputs[0]); nt.links.new(ln.outputs["Value"],d.inputs[1])
-    r=nod(nt,"ShaderNodeMapRange"); r.inputs[2].default_value=.16; nt.links.new(d.outputs[0],r.inputs[0]); q=nod(nt,"ShaderNodeMath",operation="MULTIPLY"); q.name="Dn"; nt.links.new(r.outputs[0],q.inputs[0]); nt.links.new(q.outputs[0],pv.inputs["Density"]); pv.inputs["Color"].default_value=(.10,.085,.075,1)
-    t=nod(nt,"ShaderNodeMapRange"); t.name="T"; t.inputs[1].default_value=0.; t.inputs[2].default_value=.75; nt.links.new(d.outputs[0],t.inputs[0]); nt.links.new(t.outputs[0],pv.inputs["Temperature"]); pv.name="PV"; pv.inputs["Blackbody Intensity"].default_value=1.
+    r=nod(nt,"ShaderNodeMapRange"); r.inputs[2].default_value=.16; nt.links.new(d.outputs[0],r.inputs[0]); q=nod(nt,"ShaderNodeMath",operation="MULTIPLY"); q.name="Dn"; nt.links.new(r.outputs[0],q.inputs[0]); nt.links.new(q.outputs[0],pv.inputs["Density"]); pv.inputs["Color"].default_value=(.22,.20,.185,1)
+    t=nod(nt,"ShaderNodeMapRange"); t.name="T"; t.inputs[1].default_value=0.; t.inputs[2].default_value=.62; nt.links.new(d.outputs[0],t.inputs[0]); nt.links.new(t.outputs[0],pv.inputs["Temperature"]); pv.name="PV"; pv.inputs["Blackbody Intensity"].default_value=1.
     bpy.ops.mesh.primitive_cube_add(size=1); b=bpy.context.object; b.scale=(150,150,110); b.location=(28,0,55.2); b.data.materials.append(m); return m
 def rupe():
     """taie nava la nivelul turelei din prova; partea din față devine un corp separat"""
@@ -78,7 +78,7 @@ def main():
     r=sc.render; r.engine="CYCLES"; y=sc.cycles; y.device="CPU"; y.samples=int(os.environ.get("SB_SAMPLES","44")); y.use_adaptive_sampling=True; y.adaptive_threshold=.03; y.use_denoising=True; y.denoiser="OPENIMAGEDENOISE"; y.max_bounces=5; y.volume_bounces=1; y.sample_clamp_indirect=4; r.use_persistent_data=True; r.resolution_x,r.resolution_y=W,H; r.fps=30; r.image_settings.file_format="JPEG"; r.image_settings.quality=95; sc.view_settings.view_transform="AgX"; sc.view_settings.look="AgX - Medium High Contrast"; sc.view_settings.exposure=.9
     ex=PLAN=="m_maine_explozie"
     if ex:
-        F=foc(); P=rupe(); fl=lampa("fulger","POINT",0,(1,.55,.22),(24,-14,16),(0,0,0),9); fl.visible_glossy=False; rnd=random.Random(7); bits=[]
+        F=foc(); P=rupe(); fl=lampa("fulger","POINT",0,(1,.70,.38),(24,-14,16),(0,0,0),9); fl.visible_glossy=False; rnd=random.Random(7); bits=[]
         for i in range(130):
             s=rnd.uniform(.12,.9); o=maine.box("bucata",-s,s,-s*rnd.uniform(.1,.6),s*.3,-.06,.09,rnd.choice(["negru","alb","lemn","otel"])); o.parent=None; an=rnd.uniform(0,6.283); v=rnd.uniform(5,24); bits.append((o,V((rnd.uniform(18,38),rnd.uniform(-7,7),6)),V((v*math.cos(an),v*math.sin(an),rnd.uniform(14,44))),V((rnd.uniform(-7,7),rnd.uniform(-7,7),rnd.uniform(-7,7)))))
     for f in range(a,b+1):
@@ -96,8 +96,8 @@ def main():
         else: p=(-52,-112,10); to=(12,0,17); c.lens=30
         if ex:
             u=max(0,t-.8); L.location=(-52+t*2.1,-52,-.32)
-            k=1-math.exp(-u*3.4); rx=.6+25*k+2.2*u; hz=.6+27*k+6.5*u; n=F.node_tree.nodes; n["C"].inputs[1].default_value=(maine.X(1560),0,2+hz*.62); n["Rz"].inputs[1].default_value=(rx,rx*.86,hz); n["N"].inputs["W"].default_value=u*.75; n["Dn"].inputs[1].default_value=(.42*math.exp(-u*.22) if u>0 else 0); n["T"].inputs[4].default_value=(2900*math.exp(-u*.30) if u>0 else 0); n["PV"].inputs["Blackbody Intensity"].default_value=3.2*math.exp(-u*.25)
-            fl.data.energy=(2.6e6*math.exp(-u*5)+2.6e5*math.exp(-u*.55)*(1+.18*math.sin(u*31)+.12*math.sin(u*53))) if u>0 else 0
+            k=1-math.exp(-u*3.4); rx=.6+25*k+2.2*u; hz=.6+27*k+6.5*u; n=F.node_tree.nodes; n["C"].inputs[1].default_value=(maine.X(1560),0,2+hz*.62); n["Rz"].inputs[1].default_value=(rx,rx*.86,hz); n["N"].inputs["W"].default_value=u*.75; n["Dn"].inputs[1].default_value=(.42*math.exp(-u*.22) if u>0 else 0); n["T"].inputs[4].default_value=(4700*math.exp(-u*.20) if u>0 else 0); n["PV"].inputs["Blackbody Intensity"].default_value=.9*math.exp(-u*.16)
+            fl.data.energy=(2.6e6*math.exp(-u*5)+4.2e5*math.exp(-u*.45)*(1+.18*math.sin(u*31)+.12*math.sin(u*53))) if u>0 else 0
             z=ss(u/1.5); P.rotation_euler=(math.radians(4*z),math.radians(-13*z+5*ss((u-1.6)/2.4)),0); P.location=(maine.X(1460)+1.2*z,0,1.2*z-4.*ss((u-1.5)/2.6)); R.rotation_euler[0]+=math.radians(3.2*math.exp(-u*.8)*math.sin(u*3.2)) if u>0 else 0
             for o,q,v,w0 in bits:
                 g=q+v*u+V((0,0,-4.9*u*u)); o.hide_render=u<=0 or g.z<-.3; o.location=g; o.rotation_euler=w0*u
