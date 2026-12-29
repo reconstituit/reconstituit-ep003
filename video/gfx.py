@@ -245,7 +245,7 @@ def camere(c,t,d,T):
         text(c,nm,cx,820,56,INK,a,B,"c",2); text(c,lab+" democrați",cx,884,46,BLU,eo(pr(t,.9,.3)),SB,"c",1)
 def coincid(c,t,d,T): q=at(T,"h7","coincidență.",2.6); text(c,"DOVADĂ?",W/2,470,190,INK,eo(pr(t,.15,.3))*(1-.65*eo(pr(t,1.2,.3))),B,"c",5); line(c,W/2-360,410,W/2+360,410,RED,1,12,eo(pr(t,1.1,.3))); text(c,"COINCIDENȚĂ?",W/2,730,230,ORG,eo(pr(t,q-.1,.3)),B,"c",5)
 def ruine(c,t,d,T):
-    q=at(T,"h9","ce",3.9); a=eo(t/.3); text(c,"4 DEPOZITE",W/2,215,130,INK,a,B,"c",5)
+    q=2.5; a=eo(t/.3); text(c,"4 DEPOZITE",W/2,215,130,INK,a,B,"c",5)
     for i in range(4):
         x=250+i*370; p=eo(pr(t,.15+.12*i,.35)); g=eo(pr(t,1.2+.15*i,.4)); c.set_dash([18,14] if g>.5 else []); rect(c,x,380,310,330,RED if g>.5 else INK,.95*p,5); c.set_dash([]); [line(c,x+m,380,x+m,710,INK,.25*p*(1-g),2) for m in(77,155,232)]
         text(c,"?",x+155,625,230,ORG,eo(pr(t,q-.1+.1*i,.3)),B,"c")
