@@ -26,3 +26,5 @@
 
 | rcastro | President Obama Meets with President Castro.png, Casa Albă, 11 apr. 2015, domeniu public (Commons), decupat |
 | casa_alba | North Façade White House.JPG, Nishkid64, 2007, domeniu public (Commons) |
+| capitol | Flickr - USCapitol - Snow covered steps.jpg | Architect of the Capitol | iarna 2009–2010 | domeniu public | https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_Snow_covered_steps.jpg |
+| relief (scenele m_*) | ETOPO1 / SRTM (NOAA, NASA), domeniu public; lumini nocturne: NASA Earth Observatory, Black Marble, domeniu public |
