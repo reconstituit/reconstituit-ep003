@@ -128,7 +128,7 @@ def d300(c,t,d,T):
     for k in range(300): x=250+(k%30)*49; y=215+(k//30)*66; drona(c,x,y,.62,INK,.32*eo((cl(t/1.4)*340-k)/20))
     rect(c,W/2-420,400,840,330,(.02,.03,.04),.78*a); text(c,"300+",W/2,620,290,ORG,a,B,"c"); text(c,"DE DRONE, potrivit Axios",W/2,700,58,INK,eo(pr(t,q+.2,.3)),SB,"c",2)
 def km150(c,t,d,T):
-    u=eo(t/d); a=eo(t/.35); P=cam((-81.6,24.15+.05*u),215+25*u); harta(c,P,"apr",{"CUB":(.95,.62,.30),"USA":(.36,.52,.68)},a); q=at(T,"c4","150",3.2); A=P(-81.9,23.18); B_=P(-81.55,24.62); p=eo(pr(t,.8,1.0)); line(c,*A,A[0]+(B_[0]-A[0])*p,A[1]+(B_[1]-A[1])*p,ORG,1,7); [circ(c,*z,12,ORG,1) for z in(A,B_) if p>.9 or z==A]; text(c,"~150 km",A[0]+70,(A[1]+B_[1])/2+40,150,ORG,eo(pr(t,q-.1,.3)),B); text(c,"FLORIDA",P(-81.3,26.3)[0],P(-81.3,26.3)[1],74,INK,a,B,"c",4); text(c,"CUBA",P(-80.2,22.35)[0],P(-80.2,22.35)[1],74,INK,a,B,"c",4); lbl(c,P,*HAV,"Havana",t,z=44,al="r",r=8); schema(c,a)
+    u=eo(t/d); a=eo(t/.35); P=cam((-81.6,24.15+.05*u),215+25*u); harta(c,P,"apr",{"CUB":(.95,.62,.30),"USA":(.36,.52,.68)},a); q=at(T,"c4","150",3.2); A=P(-81.9,23.18); B_=P(-81.55,24.62); p=eo(pr(t,.8,1.0)); line(c,*A,A[0]+(B_[0]-A[0])*p,A[1]+(B_[1]-A[1])*p,ORG,1,7); [circ(c,*z,12,ORG,1) for z in(A,B_) if p>.9 or z==A]; text(c,"~150 km",A[0]+70,(A[1]+B_[1])/2+40,150,ORG,eo(pr(t,q-.1,.3)),B); text(c,"FLORIDA",P(-81.1,25.95)[0],P(-81.1,25.95)[1],74,INK,a,B,"c",4); text(c,"CUBA",P(-80.2,22.35)[0],P(-80.2,22.35)[1],74,INK,a,B,"c",4); lbl(c,P,*HAV,"Havana",t,z=44,al="r",r=8); schema(c,a)
 def schema(c,a): text(c,"hartă: Natural Earth",W-70,H-56,24,GREY,.8*a,MONO,"r",sh=False)
 def cuvinte(c,t,d,T):
     text(c,"CUBA",W/2-40,560,300,INK,eo(pr(t,max(0,at(T,"c7","Cuba",.7)-.1),.3)),B,"r",6); text(c,"+",W/2,530,170,GREY,eo(pr(t,.9,.3)),B,"c"); text(c,"RACHETĂ",W/2+50,560,200,ORG,eo(pr(t,at(T,"c7","rachetă",1.4)-.1,.3)),B,"l",4)
@@ -155,7 +155,7 @@ def cisterne(c,t,d,T):
 def ordin(c,t,d,T): a=eo(t/.25); q=at(T,"e4","Ordinul",1.8); q=min(q,1.9); text(c,"01:25",W/2,600,430,INK,a,B,"c",4); text(c,"ORDINUL",W/2,760,130,RED,eo(pr(t,q-.05,.25)),B,"c",16)
 def distanta(c,t,d,T):
     a=eo(t/.35); u=eo(t/d); P=cam((-82.2,23.75),300+16*u); harta(c,P,"apr",{"CUB":(.95,.62,.30),"USA":(.36,.52,.68)},a); x,y=P(*HAV); r=abs(P(HAV[0],HAV[1]+.2)[1]-y); c.set_dash([16,12]); circ(c,x,y,r*1.9,RED,.0,4); c.set_dash([])
-    c.save(); c.set_dash([18,14]); c.new_path(); [c.line_to(*P(l,23.36+.05*math.sin((l+83)*2)+(.0 if l<-81.5 else (l+81.5)*.02))) for l in [-84.4+.1*i for i in range(50)]]; c.set_source_rgba(*RED,.9*a); c.set_line_width(4); c.stroke(); c.restore(); text(c,"spațiul aerian cubanez",P(-80.95,23.30)[0],P(-80.95,23.30)[1]+34,40,RED,a,MD)
+    c.save(); c.set_dash([18,14]); c.new_path(); [c.line_to(*P(l,23.36+.05*math.sin((l+83)*2)+(.0 if l<-81.5 else (l+81.5)*.02))) for l in [-84.4+.1*i for i in range(50)]]; c.set_source_rgba(*RED,.9*a); c.set_line_width(4); c.stroke(); c.restore(); text(c,"spațiul aerian cubanez",P(-80.95,23.42)[0],P(-80.95,23.42)[1]-26,40,RED,a,MD)
     for k in range(4): X,Y=P(-82.9+k*.42,24.35-.10*(k%2)); X+=60*t; jet(c,X,Y,1.35,.0,INK,a); v=eo(pr(t,.5+k*.12,1.3)); bx,by=X+(x+(k-1.5)*16-X)*v,Y+(y-Y)*v; (bomb(c,bx,by,.34,math.atan2(y-Y,x-X),cl(v*4),ORG,1-.9*eo(pr(v,.9,.1))) if v>0 else None)
     pin(c,x,y,t,RED,11); text(c,"HAVANA",x-30,y+62,56,INK,a,B,"r",2); schema(c,a)
 def bomba(c,t,d,T):
@@ -190,7 +190,7 @@ def ex3(c,t,d,T): _ex(c,t,3,"SCHIMBAREA REGIMULUI","ce scrie Trump chiar în ziu
 def ex4(c,t,d,T): _ex(c,t,4,"POLITICA DE ACASĂ","acuzația adversarilor lui, nu o dovadă",(.75,.75,.78))
 def cercuri(c,t,d,T):
     for i,(x,y,col,s) in enumerate(((760,430,(.45,.70,.92),"arme"),(1160,430,ORG,"presiune"),(960,740,RED,"regim"))):
-        p=eo(pr(t,.1+i*.35,.5)); c.new_path(); c.arc(x,y,285*p,0,7); c.set_source_rgba(*col,.26); c.fill_preserve(); c.set_source_rgba(*col,.95*p); c.set_line_width(5); c.stroke(); text(c,s,[600,1320,960][i],[380,380,930][i],70,INK,p,SB,"c",1)
+        p=eo(pr(t,.1+i*.35,.5)); c.new_path(); c.arc(x,y,285*p,0,7); c.set_source_rgba(*col,.26); c.fill_preserve(); c.set_source_rgba(*col,.95*p); c.set_line_width(5); c.stroke(); text(c,s,[610,1300,960][i],[380,380,930][i],64,INK,p,SB,"c",1)
     text(c,"toate trei?",960,560,84,INK,eo(pr(t,1.7,.4)),B,"c",2)
 def end2(c,t,d,T):
     a=eo(t/.4)*(1-eo(pr(t,d-.9,.9))); text(c,"RECONSTITUIT",W/2,190,96,INK,a,B,"c",9); line(c,W/2-240,220,W/2+240,220,ORG,a,4)

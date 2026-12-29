@@ -58,7 +58,7 @@ S={
 "e10":[(0,"g","m20",{}),(2.8,"i","e_crack",{"m":"in","dust":1})],
 "e11":[(0,"a","f35_a",{"m":"right","cr":"US Air Force, imagine de arhivă"})],
 "e12":[(0,"v","e_dawn",{})],
-"f1":[(0,"a","of_alba",{"m":"in","cr":WH}),(2.6,"a","of_torpila",{"m":"left","cr":WH}),(4.7,"a","of_sat",{"m":"in","cr":WH})],
+"f1":[(0,"a","of_alba",{"m":"in","cr":WH}),(3.2,"a","of_sat",{"m":"in","cr":WH}),(4.5,"a","of_torpila",{"m":"left","cr":WH})],
 "f2":[(0,"a","of_sat2",{"m":"in","cr":WH})],
 "f3":[(0,"a","of_drona2",{"src":"of_drona","m":"left","cr":WH,"zoom":1})],
 "f4":[(0,"g","lipsa",{}),(4.2,"v","f_boats",{})],

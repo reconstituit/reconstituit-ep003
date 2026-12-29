@@ -13,7 +13,8 @@ Fără relațiile cu România. Ambele versiuni, fără verdict politic. Fără c
 ## Stadiu (29 dec, 04:15)
 - Gata: vocea cap. 1–7, `video/tl.py` (115 planuri, 6:41), grafica, `video/mix.py` (muzică, ambianțe sintetizate, −14 LUFS; efectele din ep. 002), 31 de clipuri LTX verificate, portretele oficiale Trump, Rubio, Díaz-Canel, Raúl Castro, fotografiile militare (`renders:arhiva`).
 - Clipul `f_gate` nu se folosește: poarta se deschide, iar textul spune că nimeni nu a intrat (planul e imagine fixă).
-- Lotul 4 verificat și pus în `renders:img`. Mai vin 6 imagini ChatGPT: g_crowd (refăcută: miting american), e_ring (refăcută: noapte), y_pen y_light y_radio y_briefing (cap. 8).
-- Rulează: clipuri HF 52437334675 (d_podium e_window g_mural d_read g_night d_print g_flags x_tourists x_hobby), adâncime 52437337508 (`depth`) și 52437339887 (`depth_arh`). După imaginile noi: adâncime doar pentru ele + clip g_crowd.
+- Toate imaginile sunt în `renders:img`, în afară de `e_fighters` (se reface pe ChatGPT: fără pământ sub avioane, fiindcă textul spune că nu intră în spațiul aerian; apoi clip nou, 3,8 s).
+- Verificare text–imagine făcută pe cadre (115 planuri), corecturi puse. Miniaturi propuse: `thumbnails/ep003_1_dece.jpg` (recomandată), `ep003_2_harta.jpg`.
+- În coadă: clipuri HF 52437334675 (d_podium e_window g_mural d_read g_night d_print g_flags x_tourists x_hobby) și 52444499519 (g_crowd y_radio y_briefing y_light), adâncime 52437337508 (`depth`) și 52437339887 (`depth_arh`); apoi adâncime pentru e_ring, y_pen.
 - Grafice gata pentru textul nou: `golful`, `aeroporturi`, `congres`.
 - După ONU (17:00): cap. 8 + replicile în plus (`plans/cuba-scenariu.md`), voce, ASR, timpi, randare 1080p.
