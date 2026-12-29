@@ -4,7 +4,7 @@ import bpy,math,os,sys,random
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import maine as K, racheta3d as Q
 from mathutils import Vector as V, noise, Matrix
-D=bpy.data; PLAN=os.environ.get("PLAN","m_uzina_creste"); AZI=PLAN=="m_uzina_ruina"; R=random.Random(1975); nod=Q.nod; ss=Q.ss; mix=Q.mix
+D=bpy.data; NUME=os.environ.get("PLAN","m_uzina_creste"); VERT=NUME.endswith("_v"); PLAN=NUME[:-2] if VERT else NUME; AZI=PLAN=="m_uzina_ruina"; R=random.Random(1975); nod=Q.nod; ss=Q.ss; mix=Q.mix
 P=lambda x,y:((x-600)/1.13,(430-y)/1.13); U=math.radians(-43)   # axa rândurilor: NV–SE
 cu,su=math.cos(U),math.sin(U)
 def loc(c,u,v): return (c[0]+u*cu-v*su,c[1]+u*su+v*cu)
@@ -146,6 +146,7 @@ def lumina():
     m=D.materials.new("ceata"); m.use_nodes=True; nt=m.node_tree; nt.nodes.clear(); ou=nod(nt,"ShaderNodeOutputMaterial"); v=nod(nt,"ShaderNodeVolumeScatter"); v.inputs["Color"].default_value=(1,.86,.78,1) if AZI else (.86,.93,1,1); v.inputs["Density"].default_value=.00050 if AZI else .00007; v.inputs["Anisotropy"].default_value=.4; nt.links.new(v.outputs[0],ou.inputs["Volume"]); bpy.ops.mesh.primitive_cube_add(size=1,location=(0,300,140)); bpy.context.object.scale=(5000,4600,330); bpy.context.object.data.materials.append(m)
 def main():
     fr=os.environ.get("FR","1"); a,b=(int(v) for v in(fr.split("-") if "-" in fr else(fr,fr))); W_,H_=(int(v) for v in os.environ.get("SB_RES","1920x1080").split("x")); out=os.environ.get("SB_OUT","/tmp/m3/"); os.makedirs(out,exist_ok=True)
+    if VERT: W_,H_=min(W_,H_),max(W_,H_)
     bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; materiale(); G,MC,VG=scena(); lumina()
     c=D.cameras.new("c"); co=D.objects.new("c",c); sc.collection.objects.link(co); sc.camera=co; c.clip_end=20000
     r=sc.render; r.engine="CYCLES"; y=sc.cycles; y.device="CPU"; y.samples=int(os.environ.get("SB_SAMPLES","44")); y.use_adaptive_sampling=True; y.adaptive_threshold=.03; y.use_denoising=True; y.denoiser="OPENIMAGEDENOISE"; y.max_bounces=4; y.volume_bounces=0; y.sample_clamp_indirect=3; r.use_persistent_data=True; r.resolution_x,r.resolution_y=W_,H_; r.fps=30; r.image_settings.file_format="JPEG"; r.image_settings.quality=95; sc.view_settings.view_transform="AgX"; sc.view_settings.look="AgX - Medium High Contrast"; sc.view_settings.exposure=-.55 if AZI else 0.
@@ -173,5 +174,5 @@ def main():
         sc.world.node_tree.nodes["NM"].inputs["Location"].default_value=(t*(.22 if not AZI else .02),0,0)
         co.location=p; d=V(to)-V(p)
         if not AZI: h=V((d.x,d.y,0)); c.shift_y=(d.z/h.length)*c.lens/c.sensor_width; d=h          # camera la orizontală + shift: coșurile rămân drepte
-        co.rotation_euler=d.to_track_quat("-Z","Y").to_euler(); r.filepath=f"{out}/{PLAN}_{f:04d}.jpg"; bpy.ops.render.render(write_still=True)
+        co.rotation_euler=d.to_track_quat("-Z","Y").to_euler(); r.filepath=f"{out}/{NUME}_{f:04d}.jpg"; bpy.ops.render.render(write_still=True)
 if __name__=="__main__": main()

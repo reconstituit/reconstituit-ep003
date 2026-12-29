@@ -4,7 +4,7 @@ import bpy,math,os,sys,random
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import maine as K
 from mathutils import Vector as V, noise
-D=bpy.data; PLAN=os.environ.get("PLAN","m_sub"); S=1437/91.3; X=lambda p:(p-720)/S; Z=lambda p:(298-p)/S
+D=bpy.data; NUME=os.environ.get("PLAN","m_sub"); VERT=NUME.endswith("_v"); PLAN=NUME[:-2] if VERT else NUME; S=1437/91.3; X=lambda p:(p-720)/S; Z=lambda p:(298-p)/S
 ss=lambda x:(lambda x:x*x*(3-2*x))(min(1,max(0,x))); mix=lambda a,b,t:tuple(p+(q-p)*t for p,q in zip(a,b))
 PUNTE=[(2,305),(10,293),(80,284),(270,270),(520,266),(740,264),(935,262),(1150,257),(1350,254),(1400,254),(1425,258),(1438,268)]
 CHILA=[(2,368),(20,376),(60,378),(1385,378),(1398,372),(1407,356),(1408,322),(1413,300),(1430,282),(1438,270)]
@@ -99,6 +99,7 @@ def bule(n,centru,imprast,rmin,rmax,seed):
     return L
 def main():
     fr=os.environ.get("FR","1"); a,b=(int(v) for v in(fr.split("-") if "-" in fr else(fr,fr))); W,H=(int(v) for v in os.environ.get("SB_RES","1920x1080").split("x")); out=os.environ.get("SB_OUT","/tmp/m3/"); os.makedirs(out,exist_ok=True)
+    if VERT: W,H=min(W,H),max(W,H)
     bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; mats(); e,E=corp()
     w=D.worlds.new("w"); sc.world=w; w.use_nodes=True; bg=next(n for n in w.node_tree.nodes if n.type=="BACKGROUND"); bg.inputs[0].default_value=(.002,.012,.018,1); bg.inputs[1].default_value=1
     sm=suprafata(); apa(); gm=raze()
@@ -131,5 +132,5 @@ def main():
                 for o,d,s,v,ph in B[k*1700:(k+1)*1700]:
                     o.hide_render=q<=0; g=V((d.x*1.15,d.y,d.z*.8))*(R0*.52+.22*max(0,q))+d.normalized()*.5*noise.noise(d*1.7)*R0; o.location=V(c0)+g+V((.25*math.sin(q*3+ph),.25*math.cos(q*3+ph),max(0,q-.12)*v*1.5)); s2=s*(1.5 if d.length<1.2 else 1); o.scale=(s2,s2,s2*.8)
             p=V((54,-43,-27))+sh; to=(8+.8*t,0,-16.5); c.lens=27
-        co.location=p; co.rotation_euler=(V(to)-V(p)).to_track_quat("-Z","Y").to_euler(); r.filepath=f"{out}/{PLAN}_{f:04d}.jpg"; bpy.ops.render.render(write_still=True)
+        co.location=p; co.rotation_euler=(V(to)-V(p)).to_track_quat("-Z","Y").to_euler(); r.filepath=f"{out}/{NUME}_{f:04d}.jpg"; bpy.ops.render.render(write_still=True)
 main()
