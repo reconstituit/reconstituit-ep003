@@ -27,11 +27,11 @@ for k,v in tl.V.items():
 vl=pyln.Meter(SR).integrated_loudness(voice); voice*=10**((-16-vl)/20)
 # ---- muzica: de acțiune, din când în când, la momentele-cheie (ADR 007)
 mus=np.zeros(N); A=lambda k:L[k][0]; Z=lambda k:sum(L[k])
-M=[("vault_run",A("a1")-.2,A("T")+4.6,1.2,3.,1),("vault_run",A("b6")-.2,A("b8"),2.,2.5,0),("vault_run",A("c5")-.2,A("c7")+1.,2.,3.,0),
- ("vault_run",A("e1")-.3,A("e4")-.1,2.,1.,0),("vault_run",A("e4b")-.1,A("e7")+.1,.8,.4,2),
- ("vault_run",A("f8b")-.2,A("g1")-.2,2.,2.,0),("vault_run",A("h4")-.2,A("h6")+2.6,2.,2.5,0),("memory_piano",A("h9")-.2,TOT/30-.1,2.5,4.5,0)]
-for q,(n,a,b,fi,fo,g) in enumerate(M):   # aceeași piesă de acțiune (aleasă de proprietar), din alt loc de fiecare dată
-    of=int((0 if n!="vault_run" or a<2 or q==4 else 7.742*(q%4))*SR); x=getattr(HT,n)(b-a+8+of/SR)[of:of+int((b-a)*SR)]; x=x*10**((-20-pyln.Meter(SR).integrated_loudness(x))/20); put(mus,fades(x,fi,fo),a,10**(g/20)); print("muzică",n,round(a,1),round(b,1))
+M=[("heist",A("a1")-.2,A("T")+4.6,1.2,3.,1),("memory_piano",A("b6")-.2,A("b8"),2.,2.5,0),("heist",A("c5")-.2,A("c7")+1.,2.,3.,0),
+ ("heist",A("e1")-.3,A("e4")-.1,2.,1.,0),("vault_run",A("e4b")-.1,A("e7")+.1,.8,.4,2),
+ ("heist",A("f8b")-.2,A("g1")-.2,2.,2.,0),("vault_run",A("h4")-.2,A("h6")+2.6,2.,2.5,0),("memory_piano",A("h9")-.2,TOT/30-.1,2.5,4.5,0)]
+for q,(n,a,b,fi,fo,g) in enumerate(M):   # piesele alese de proprietar; la reluare, din alt loc al piesei
+    of=int(({"heist":17.143,"vault_run":7.742,"memory_piano":0}[n]*sum(z[0]==n for z in M[:q]))*SR); x=getattr(HT,n)(b-a+8+of/SR)[of:of+int((b-a)*SR)]; x=x*10**((-20-pyln.Meter(SR).integrated_loudness(x))/20); put(mus,fades(x,fi,fo),a,10**(g/20)); print("muzică",n,round(a,1),round(b,1))
 s=np.ones(int(.5*SR))/int(.5*SR); du=fftconvolve(act,s,"same").clip(0,1); mus*=10**((-12.5+4.5*(1-du))/20)
 # ---- lovituri joase
 def hit(f0=62,f1=31,d=2.6): t=np.arange(int(d*SR))/SR; f=f1+(f0-f1)*np.exp(-t*7); return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*2.1)*np.minimum(1,t/.008)
