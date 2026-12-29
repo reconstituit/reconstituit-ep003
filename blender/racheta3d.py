@@ -226,4 +226,4 @@ def main():
             p=(-20+9*t,-8,400-10*t); to=(35+9*t,6,0); c.lens=42
             for i,nt in enumerate(N): u=ss((t-.2-i*.25)/3.4); nt.nodes["M"].inputs["Location"].default_value=(.0+t*(9+7*i),t*3,i*40.); q=nt.nodes["R"]; q.inputs[1].default_value=.38+.36*u; q.inputs[2].default_value=.62+.34*u
         co.location=p; co.rotation_euler=(V(to)-V(p)).to_track_quat("-Z","Y").to_euler(); r.filepath=f"{out}/{PLAN}_{f:04d}.jpg"; bpy.ops.render.render(write_still=True)
-main()
+if __name__=="__main__": main()
