@@ -1,4 +1,4 @@
-"""python video/mix.py <core> <voce_dir> <sfx_dir> <out.wav>: voce, dialoguri, muzică puțină, efecte foarte discrete, -14 LUFS"""
+"""python video/mix.py <core> <voce_dir> <sfx_dir> <out.wav>: voce, muzică puțină, efecte foarte discrete, -14 LUFS"""
 import sys,os,subprocess,numpy as np,pyloudnorm as pyln
 from scipy.signal import butter,sosfilt,sosfiltfilt,fftconvolve
 from scipy.io import wavfile
@@ -22,40 +22,33 @@ rng=np.random.default_rng(3); ir=rng.normal(size=int(.35*SR))*np.exp(-np.linspac
 voice=np.zeros(N); act=np.zeros(N)
 for k,v in tl.V.items():
     p=f"{VD}/{k}.mp3"
-    if not os.path.exists(p): print("lipsă voce",k); continue
-    x=VC.chain(load(p),SR).astype(np.float64)
-    if k in("X1","X2","X3","d4","f4","i2"):   # vocile personajelor: stație, televizor sau încăperea lor
-        if k in("X3","i2"): x=sosfilt(butter(4,[380,3000],"bandpass",fs=SR,output="sos"),x); x=np.tanh(x*(3.2 if k=='X3' else 1.6))/(2.2 if k=='X3' else 1.4); x+=rng.normal(size=len(x))*(.0035 if k=='X3' else .0008)
-        else: x=x+fftconvolve(x,ir)[:len(x)]*(.16 if k in('d4','f4') else .05)
-        x*=10**((-20.5-loud(x))/20)
-    t=L[k][0]; put(voice,x,t); i=int(t*SR); act[i:i+len(x)]=1
+    if k not in L or not os.path.exists(p): print("lipsă voce",k); continue
+    x=VC.chain(load(p),SR).astype(np.float64); t=L[k][0]; put(voice,x,t); i=int(t*SR); act[i:i+len(x)]=1
 vl=pyln.Meter(SR).integrated_loudness(voice); voice*=10**((-16-vl)/20)
 # ---- muzica: doar în momentele tensionate
-mus=np.zeros(N); M=[("clockwork",L["a3"][0]-.2,L["T"][0]+4.3,2.2,3.0,0),("spy_wire",L["b8"][0]+.4,L["c1"][0]+1.5,3.,3.,-2),("clockwork",L["c4a"][0]-.2,L["d1"][0]+1.2,2.5,2.5,-1),("memory_piano",L["e4"][0]-.2,L["e6"][0]+3.,2.5,3.,-1),
- ("spy_wire",L["f5"][0]-.3,L["f6"][0]+4.,2.5,2.5,0),("clockwork",L["g7"][0]-.2,L["g10"][0]+6.,2.2,2.5,0),("vault_run",L["h4"][0]+2.,L["h8"][0]+3.,2.5,3.,-2),("memory_piano",L["h13"][0]-.3,L["i1"][0]+3.5,2.5,3.,-1),("spy_wire",L["j1"][0],L["j3a"][0]+4.6,3.,3.,0),("memory_piano",L["k9"][0],TOT/30-.1,3.,4.5,0)]
+mus=np.zeros(N); A=lambda k:L[k][0]; Z=lambda k:sum(L[k])
+M=[("clockwork",A("a1")-.2,A("T")+4.3,1.5,3.,0),("spy_wire",A("b9"),A("c1")+1.5,3.,3.,-2),("clockwork",A("c6")-.2,A("c8")+1.,2.5,2.5,-1),("spy_wire",A("d1")-.2,A("d5"),2.5,3.,-1),("clockwork",A("d10")-.3,A("e4")-.2,2.,1.2,0),("vault_run",A("e5"),A("e7")+.1,1.5,.5,-1),("memory_piano",A("e12"),A("f2"),2.,3.,-1),("spy_wire",A("f7"),A("g2"),2.5,3.,-1),("memory_piano",A("g6")-.2,TOT/30-.1,3.,4.5,0)]
 for n,a,b,fi,fo,g in M:
     x=getattr(HT,n)(b-a+8)[:int((b-a)*SR)]; x=x*10**((-20-pyln.Meter(SR).integrated_loudness(x))/20); put(mus,fades(x,fi,fo),a,10**(g/20)); print("muzică",n,round(a,1),round(b,1))
 s=np.ones(int(.5*SR))/int(.5*SR); du=fftconvolve(act,s,"same").clip(0,1); mus*=10**((-15.5+5.5*(1-du))/20)
 # ---- lovituri joase
 def hit(f0=62,f1=31,d=2.6): t=np.arange(int(d*SR))/SR; f=f1+(f0-f1)*np.exp(-t*7); return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*2.1)*np.minimum(1,t/.008)
+def hit(f0=62,f1=31,d=2.6): t=np.arange(int(d*SR))/SR; f=f1+(f0-f1)*np.exp(-t*7); return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*2.1)*np.minimum(1,t/.008)
 sfx=np.zeros(N)
-for t,g in((START["r_deschis"],.24),(L["T"][0]+.45,.34),(START["n80"]+1.4,.20),(START["harta3"]+1.2,.18),(START["doua"]+2.0,.22),(START["varste"]+2.5,.16),(START["n1"]+.3,.16),(L["j3a"][0]+1.0,.16)): put(sfx,hit(),t,g)
-# ---- trenul: se aude clar în pauze și coboară sub voce
-tren=np.zeros(N)
-for n,s_,o,dur,lv in (("train_brake","r_gara",0,4.6,-19),("diesel_idle","r_gara",2.6,6.5,-25),("summer_field","a2_walk",0,8,-31),("train_ride","r_titlu",-.3,6.,-22),("train_ride","harta1",0,4.2,-28),("diesel_idle","b3a",0,6,-31),
- ("night_crickets","b5_hand",0,9,-31),("night_crickets","ep002_inchisa_noapte_1080",0,22,-30),("diesel_idle","ep002_inchisa_noapte_1080",0,9,-33),("train_brake","r_predeal",-.6,3.2,-24),("night_crickets","r_predeal",1.5,4,-32),("train_pass","r_cimpie",-.3,4.6,-17),("train_ride","harta2",0,3,-25),("coupling","r_schimb",.3,2.6,-20),("diesel_idle","r_schimb",0,3,-26),
- ("train_brake","r_stanesti",0,4.2,-20),("summer_field","d6_field",0,9,-31),("diesel_idle","r_giurgiu2",0,4,-26),("train_ride","opriri",0,9,-29),("summer_field","d1_cans",0,9,-31),("train_ride","d8_jump",-.2,4.6,-21),("train_ride","d8_throw",0,3,-27),("train_ride","sud",0,7,-27),("train_ride","harta3",0,4.6,-26),("train_pass","r_trece",-.2,5.2,-18),
- ("summer_field","r_chitila",0,8,-33),("diesel_idle","r_chitila",0,8,-31),("summer_field","ep002_deschisa_zi_1080",0,20,-31),("train_ride","peste100",0,4.4,-24),("summer_field","r_final",0,6.5,-31)):
-    t0=(L[s_][0] if s_ in L else START[s_])+o; x=load(f"{SD}/{n}.mp3"); need=int(dur*SR)
-    while len(x)<need: h=min(len(x)//3,SR); x=np.concatenate([x[:-h],x[-h:]*np.linspace(1,0,h)+x[:h]*np.linspace(0,1,h),x[h:]])
-    x=fades(x[:need],.5 if "ride" in n or "field" in n or "cricket" in n or "idle" in n else .12,min(1.3,dur/3)); put(tren,x,t0,10**((lv-loud(x))/20))
-tren*=10**(-7.5*du/20)
-# ---- efecte: nume, plan, decalaj, nivel dB (vocea e la -16)
-F=[("steps_ballast","a2_walk",0,-27),("wire_snap","r_sigiliu_rupt",.05,-31),("wagon_door","r_deschis",0,-28),("paper","a6_map",.4,-37),("tick","racheta",.5,-38),("cart","b2_load",0,-31),("paper","b2_papers",.3,-36),("wagon_door","b4_door",0,-24),("tick","b5_hand",1.6,-33),("steps_ballast","b6_patrol",0,-30),
-("steps_ballast","d1_cans",0,-29),("whoosh","t_none",0,-40),("cabinet","d3_mec",.2,-41),("car_gravel","d7_road",0,-39),("van_pass","d7_heli",0,-36),("steps_ballast","d8_jump",0,-29),("crate_ballast","d8_throw",1.1,-27),("furnace","e1_press",0,-36),("camera_flash","e2_mic",.4,-34),("camera_flash","e2_mic",1.3,-37),("camera_flash","e2_mic",2.0,-35),
-("paper","e3_paper",.4,-32),("paper","e4_paper",.4,-32),("paper","e5_paper",.3,-32),("phone_line","e7_fax",0,-37),("cell_door","f1_row",.1,-37),("steps_leaves","g1_search",0,-33),("police_radio","g1_search",1.6,-39),("steps_leaves","g2_well",0,-37),("steps_leaves","g4_bush",0,-33),("sack","g4_sack",0,-34),("police_radio","x3_radio",-.3,-35),("steps_leaves","g6_detector",0,-36),("steps_leaves","g6_hands",0,-34),
-("steps_leaves","h1_raid",0,-31),("raid_shouts","h1_raid",0,-39),("steps_ballast","h5_feet",0,-29),("wire_snap","h6_wire",.5,-28),("hammer_crate","h8_hammer",.3,-24),("cart","h9_cart",0,-26),("sack","i4_sack",.2,-33),("steps_leaves","i5_drag",0,-34),("steps_ballast","k1_mec",0,-33),("steps_leaves","k3_corr",0,-38),("paper","k4_archive",.4,-36),("rain_soft","k8_water",0,-40),("whoosh","end2",0,-38)]
-for f0 in (22,66,100,126): F.append(("crate_ballast","r_cade",f0/30+.28,-21))
+def bp(x,a,b): return sosfilt(butter(2,[a,b],"bandpass",fs=SR,output="sos"),x)
+def valuri(d): t=np.arange(int(d*SR))/SR; e=.35+.65*(.5+.5*np.sin(2*np.pi*t/6.3-1.2))**2; return bp(rng.normal(size=len(t)),120,2600)*e
+def jet(d): t=np.arange(int(d*SR))/SR; e=np.exp(-((t-d*.45)/(d*.28))**2); return bp(rng.normal(size=len(t)),60,900)*e
+def bubuit(d=4.): t=np.arange(int(d*SR))/SR; x=sosfilt(butter(2,150,fs=SR,output="sos"),rng.normal(size=len(t))); return x*np.exp(-t*1.5)*np.minimum(1,t/.02)
+def oras(d): return bp(rng.normal(size=int(d*SR)),180,1400)
+def at(k,o=0.): return (START[k] if k in START else L[k][0])+o
+for t,g in((at("cifre",.3),.26),(at("T",.45),.34),(at("trei",.1),.30),(at("ordin",.1),.30),(at("basme",.6),.16),(at("satelit2",.4),.20),(at("lipsa",.6),.16),(at("cercuri",.6),.16)): put(sfx,hit(),t,g)
+# impactul: bubuituri îndepărtate, ca auzite din oraș, fără să imite o filmare
+for o,g in((.15,.30),(.9,.18),(1.35,.22),(2.2,.16)): x=bubuit(); put(sfx,x/np.abs(x).max(),at("impact",o),g)
+for q,o in enumerate((.3,.95,1.5,2.3,2.8,3.4)): x=bubuit(2.6); put(sfx,x/np.abs(x).max(),at("e_window",o),(.11,.08,.10,.07,.09,.06)[q])
+# ambianțe sintetizate: nume, plan, decalaj, durată, nivel
+for fn,s_,o,d,lv in ((valuri,"c_strait",-.2,5.4,-27),(valuri,"b_tanker",0,5,-33),(valuri,"b_mex",0,3.4,-31),(valuri,"c_wave",0,2.,-31),(valuri,"h_malecon",0,4,-31),(valuri,"d_guard",0,4,-32),(valuri,"d_storm",0,4.,-28),(valuri,"f_fog",0,4,-33),(jet,"d_carrier",0,4.6,-34),(jet,"kc_aterizare",-.4,4.,-27),(jet,"e_fighters",-.6,5.,-25),(jet,"f35_real",-.3,4,-30),(jet,"gbu_f22",-.3,3.5,-31),(jet,"f35_a",-.4,4.5,-29),(oras,"b_queue",0,4,-37),(oras,"e_dawn",0,4.6,-39),(oras,"e_dawn2",0,3.4,-37),(oras,"d_xmas",0,3.2,-38),(oras,"g_crowd",0,4,-35)):
+    if s_ in START or s_ in L: x=fades(fn(d),.6,.9); put(sfx,x,at(s_,o),10**((lv-loud(x))/20))
+F=[("paper","a_order",.2,-32),("paper","c_file",.3,-33),("cabinet","f_papers",.2,-34),("phone_line","a_phone",0,-37),("tick","ceas",.4,-34),("tick","ordin",.1,-32),("night_crickets","b_dark",0,-34),("night_crickets","b_caracas",0,-35),("night_crickets","b_candle",0,-36),("paper","d_news",.2,-33),("paper","d_print",.2,-35),("paper","d_read",.4,-35),("steel_door","e_door",0,-30),("wagon_door","b_valve",.2,-36),("camera_flash","of_alba",.2,-34),("camera_flash","of_torpila",.1,-35),("camera_flash","of_sat",.1,-35),("cabinet","g_files",.2,-36),("phone_line","e_ring",0,-34),("wind_forest","g_flags",0,-34),("steps_ballast","f_gate",0,-37),("whoosh","inapoi",.2,-34),("whoosh","end2",0,-38)]
 F=[q for q in F if q[1] in START]
 for n,s_,o,lv in F:
     x=load(f"{SD}/{n}.mp3"); mx=END[s_]-START[s_]-o+.45; x=x[:int(max(.4,mx)*SR)]; x=fades(x,.05 if n not in("wire_snap","breach","pistol_drop","tick","camera_flash","crate_ballast","hammer_crate","coupling") else .003,min(.6,len(x)/SR/3)); g=10**((lv-loud(x))/20); pk=np.abs(x).max()*g
@@ -63,7 +56,7 @@ for n,s_,o,lv in F:
     put(sfx,x,START[s_]+o,g)
 # aer de noapte, abia perceptibil, ca să nu existe liniște digitală
 air=sosfilt(butter(2,[90,900],"bandpass",fs=SR,output="sos"),rng.normal(size=N)); air*=10**(-61/20)/np.sqrt(np.mean(air**2))
-st=np.stack([voice+mus+sfx+tren+air]*2,1); w=int(.011*SR); m2=np.roll(mus+.6*sfx+.7*tren,w); m2=sosfilt(butter(1,300,"highpass",fs=SR,output="sos"),m2)*.35; st[:,0]+=m2; st[:,1]-=m2
+st=np.stack([voice+mus+sfx+air]*2,1); w=int(.011*SR); m2=np.roll(mus+.6*sfx,w); m2=sosfilt(butter(1,300,"highpass",fs=SR,output="sos"),m2)*.35; st[:,0]+=m2; st[:,1]-=m2
 st=fades(st[:,0],.05,.8)[:,None]*[1,0]+fades(st[:,1],.05,.8)[:,None]*[0,1]
 me=pyln.Meter(SR); st*=10**((-14-me.integrated_loudness(st))/20); c=10**(-2.4/20)
 for _ in range(2):
@@ -71,4 +64,4 @@ for _ in range(2):
     g=uniform_filter1d(minimum_filter1d(g,441),441); st*=g[:,None]; st*=10**((-14-me.integrated_loudness(st))/20)
 st=np.clip(st,-c,c); print("LUFS",round(me.integrated_loudness(st),2),"vârf",round(20*np.log10(np.abs(st).max()),2),"durată",round(len(st)/SR,2))
 wavfile.write(OUT,SR,(st*32767).astype(np.int16))
-for n,b in(("voce",voice),("muzică",mus),("efecte",sfx),("tren",tren)): print(n,"LUFS",round(me.integrated_loudness(b),1))
+for n,b in(("voce",voice),("muzică",mus),("efecte",sfx)): print(n,"LUFS",round(me.integrated_loudness(b),1))
