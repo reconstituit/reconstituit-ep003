@@ -1,4 +1,4 @@
-"""python video/mix.py <core> <voce_dir> <sfx_dir> <out.wav>: voce, muzică puțină, efecte foarte discrete, -14 LUFS"""
+"""python video/mix.py <core> <voce_dir> <sfx_dir> <out.wav>: voce, muzică de acțiune (ADR 007), efecte foarte discrete, -14 LUFS"""
 import sys,os,subprocess,numpy as np,pyloudnorm as pyln
 from scipy.signal import butter,sosfilt,sosfiltfilt,fftconvolve
 from scipy.io import wavfile
@@ -25,12 +25,14 @@ for k,v in tl.V.items():
     if k not in L or not os.path.exists(p): print("lipsă voce",k); continue
     x=VC.chain(load(p),SR).astype(np.float64); t=L[k][0]; put(voice,x,t); i=int(t*SR); act[i:i+len(x)]=1
 vl=pyln.Meter(SR).integrated_loudness(voice); voice*=10**((-16-vl)/20)
-# ---- muzica: doar în momentele tensionate
+# ---- muzica: de acțiune, pe cea mai mare parte a filmului (ADR 007)
 mus=np.zeros(N); A=lambda k:L[k][0]; Z=lambda k:sum(L[k])
-M=[("clockwork",A("a1")-.2,A("T")+4.3,1.5,3.,0),("spy_wire",A("b9"),A("c1")+1.5,3.,3.,-2),("clockwork",A("c6")-.2,A("c8")+1.,2.5,2.5,-1),("spy_wire",A("d1")-.2,A("d5"),2.5,3.,-1),("clockwork",A("d10")-.3,A("e4")-.2,2.,1.2,0),("vault_run",A("e5"),A("e7")+.1,1.5,.5,-1),("memory_piano",A("e12"),A("f2"),2.,3.,-1),("spy_wire",A("f7"),A("g2"),2.5,3.,-1),("memory_piano",A("g6")-.2,A("h2"),3.,3.,-1),("spy_wire",A("h4")-.2,A("h7"),2.5,2.5,0),("memory_piano",A("h9")-.2,TOT/30-.1,3.,4.5,0)]
+M=[("vault_run",A("a1")-.2,A("T")+4.6,1.2,3.,1),("clockwork",A("b1")-.2,A("b4")-.3,2.,1.5,0),("spy_wire",A("b6")-.2,A("b10"),2.,2.5,0),("spy_wire",A("c1")-.2,A("c4b"),2.,2.,0),("vault_run",A("c5")-.2,A("c9"),2.,2.5,0),
+ ("clockwork",A("d1")-.2,A("d5")+1.,2.,2.,0),("spy_wire",A("d7")-.2,A("d10")-.1,2.,1.,0),("clockwork",A("e1")-.3,A("e4")-.1,1.5,1.,1),("vault_run",A("e4b")-.1,A("e7")+.1,.8,.4,2.5),("vault_run",A("e8")+1.2,A("e12")-.2,2.,3.,0),
+ ("spy_wire",A("f3")-.2,A("f8")+1.,2.,2.5,0),("clockwork",A("f8b")-.2,A("g1")-.2,2.,1.5,1),("vault_run",A("g3")-.2,A("g6")-.2,2.,2.5,-1),("clockwork",A("h4")-.2,A("h6")-.1,2.,.8,1),("vault_run",A("h6")+2.6,A("h9")-.3,1.5,3.,0),("memory_piano",A("h9")-.2,TOT/30-.1,2.5,4.5,0)]
 for n,a,b,fi,fo,g in M:
     x=getattr(HT,n)(b-a+8)[:int((b-a)*SR)]; x=x*10**((-20-pyln.Meter(SR).integrated_loudness(x))/20); put(mus,fades(x,fi,fo),a,10**(g/20)); print("muzică",n,round(a,1),round(b,1))
-s=np.ones(int(.5*SR))/int(.5*SR); du=fftconvolve(act,s,"same").clip(0,1); mus*=10**((-15.5+5.5*(1-du))/20)
+s=np.ones(int(.5*SR))/int(.5*SR); du=fftconvolve(act,s,"same").clip(0,1); mus*=10**((-12.5+4.5*(1-du))/20)
 # ---- lovituri joase
 def hit(f0=62,f1=31,d=2.6): t=np.arange(int(d*SR))/SR; f=f1+(f0-f1)*np.exp(-t*7); return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*2.1)*np.minimum(1,t/.008)
 def hit(f0=62,f1=31,d=2.6): t=np.arange(int(d*SR))/SR; f=f1+(f0-f1)*np.exp(-t*7); return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*2.1)*np.minimum(1,t/.008)
