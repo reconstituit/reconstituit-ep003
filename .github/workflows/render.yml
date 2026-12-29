@@ -17,7 +17,7 @@ jobs:
         with: {ref: renders, path: r}
       - run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg python3-cairo python3-opencv python3-numpy fonts-dejavu-core
-          mkdir -p ~/.fonts; cp fonts/*.ttf ~/.fonts; fc-cache -f; cp -r images/gpt arhiva r/
+          mkdir -p ~/.fonts; cp fonts/*.ttf ~/.fonts; fc-cache -f;
           export ASSETS=r
           if [ "${{ inputs.scale }}" = 2 ]; then /usr/bin/python3 -m pip install -q --break-system-packages torch --index-url https://download.pytorch.org/whl/cpu; /usr/bin/python3 -u video/hd.py ${{ matrix.p }} 20; fi
           SCALE=${{ inputs.scale }} /usr/bin/python3 -u video/render.py ${{ matrix.p }} 20 p_$(printf %02d ${{ matrix.p }}).mp4
