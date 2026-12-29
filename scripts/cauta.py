@@ -1,6 +1,6 @@
 """python scripts/cauta.py : caută pe Wikimedia Commons, scrie out/lista.json și miniaturi"""
 import json,urllib.request,urllib.parse,os,time,re
-Q=['Marco Rubio official portrait', 'Donald Trump official portrait 2025', 'Nicolás Maduro 2024', 'Raúl Castro', 'GBU-39', 'KC-135 MacDill', 'KC-135 F-35A refueling night', 'Havana harbour', 'Regla Habana puerto', 'Naval Air Station Key West', 'United Nations Security Council chamber', 'Havana Malecón night', 'Antonio Guterres', 'Miami Calle Ocho Cuban', 'PDVSA El Palito refinery', 'Dan Caine portrait']
+Q=['Raul Castro president Cuba', 'Security Council chamber UN', 'Havana harbor aerial', 'Guterres 2026', 'Nicolas Maduro president portrait', 'UN Security Council meeting']
 os.makedirs("out/mini",exist_ok=True); L=[]
 def get(u):
     for a in range(7):
@@ -12,5 +12,5 @@ for i,q in enumerate(Q):
     for j,p in enumerate(sorted(d.get("query",{}).get("pages",{}).values(),key=lambda p:p["index"])):
         I=p["imageinfo"][0]; m=I["extmetadata"]; g=lambda k: re.sub("<[^>]+>","",m.get(k,{}).get("value",""))[:300].strip(); k=f"{i:02d}_{j}"
         L.append(dict(k=k,q=q,t=p["title"],w=I["width"],h=I["height"],url=I["url"],lic=g("LicenseShortName"),aut=g("Artist"),data=g("DateTimeOriginal"),desc=g("ImageDescription"),page=I["descriptionurl"])); b=get(I["thumburl"]); open(f"out/mini/{k}.jpg","wb").write(b); time.sleep(2.5)
-    print(q,len(L),flush=True); time.sleep(15)
+    print(q,len(L),flush=True); time.sleep(45)
 json.dump(L,open("out/lista.json","w"),ensure_ascii=False,indent=0)
