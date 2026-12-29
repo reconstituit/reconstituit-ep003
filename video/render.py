@@ -22,9 +22,9 @@ def dimbg(id_,o,k=.34):
 class Shot:
     def __init__(s,x):
         s.x=x; o=x["o"]; k=x["kind"]; s.k=k; s.o=o; s.n=x["t1"]-x["t0"]; s.T=Tf(x); id_=x["id"]; s.sd=fx.seed(id_); s.T0=x["t0"]/FPS
-        if k in("i","t"): x["kind"]="i"; s.k="i"; s.src=fx.Img(id_,o)
+        if k in("i","a"): s.k="i"; s.src=fx.Port(id_,o) if o.get("port") else fx.Img(id_,o)
         elif k in "vs": s.src=fx.Clip(id_,o,k=="s")
-        else: b=gfx.BG.get(id_,""); s.bg=dimbg(b,{}) if b else None
+        else: b=gfx.BG.get(id_,""); s.bg=(fx.Img(b[1:],{}) if b[:1]=="@" else dimbg(b,{})) if b else None
         if s.k=="g" and not s.bg: s.pl=plain()
         s.f0=None
     def frame(s,i):
@@ -34,7 +34,11 @@ class Shot:
             if o.get("flick"): f=fx.warmgain(f,s.src.warm,fx.flick(g,s.sd))
         elif s.k in "vs": f=s.src.frame(i); dep=None; lum=60
         else:
-            f=s.bg.frame(u,"right" if s.sd%2 else "in",g) if s.bg else s.pl.copy(); f=fx.fog(f,g,None,20,.5); f=fx.parts("dust",g,s.sd,f)
+            f=s.bg.frame(u,"right" if s.sd%2 else "in",g) if s.bg else s.pl.copy()
+            if s.x["id"]=="satelit":   # imagini reale: luminile Cubei înainte și după căderea rețelei
+                if not hasattr(s,"b2"): s.b1,s.b2=[cv2.resize(cv2.imread(f"{R}/arhiva/lumini_{q}.jpg")[:int(1080*.90)] if 0 else cv2.imread(f"{R}/arhiva/lumini_{q}.jpg"),(W,H)) for q in(0,123)]; [b.__setitem__((slice(int(.88*H),int(.99*H)),slice(int(.30*W),int(.70*W))),b[int(.77*H):int(.77*H)+int(.99*H)-int(.88*H),int(.30*W):int(.70*W)].copy()) for b in(s.b1,s.b2)]
+                f=cv2.convertScaleAbs(cv2.addWeighted(s.b1,1-fx.ease((t-.7)/.7),s.b2,fx.ease((t-.7)/.7),0),alpha=1.25); return overlay(f,lambda c: gfx.satelit(c,t,d,s.T))
+            f=fx.fog(f,g,None,20,.5); f=fx.parts("dust",g,s.sd,f)
             f=overlay(f,lambda c: getattr(gfx,s.x["id"])(c,t,d,s.T))
             return f
         if o.get("fog"): f=fx.fog(f,g,dep,lum)
@@ -45,7 +49,7 @@ class Shot:
             q=(g*1.0+.3)%1.7; v=max(0,1-q/.13) if q<.13 else 0
             if v: f=cv2.convertScaleAbs(f,alpha=1+1.1*v,beta=26*v)
         return overlay(f,lambda c: gfx.over(c,s.x,t,d,s.T))
-CUT={k:min((x["t0"] for x in SH if x["line"]==k)) for k in("T","b1","c1","d1","e1","f1","g1","h1","i1")}  # negrul cade exact pe tăietură
+CUT={k:min((x["t0"] for x in SH if x["line"]==k)) for k in("T","b1","c1","d1","e1","f1","g1","Z")}  # negrul cade exact pe tăietură
 def fade(n):
     """intrări și ieșiri din negru la capetele părților"""
     k=1.; t=n/FPS

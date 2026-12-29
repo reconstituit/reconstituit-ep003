@@ -19,7 +19,7 @@ FOG=[noise(1024,512,1.0,2.6,1),noise(1024,512,1.6,3.8,2)]
 def ease(u): u=min(1,max(0,u)); return u*u*(3-2*u)
 def paths(id_,o):
     k=o.get("src") or id_
-    for d,q in(("img","depth"),("train","depth_train")):
+    for d,q in(("img","depth"),("arhiva","depth_arh")):
         if os.path.exists(f"{R}/{d}/{k}.jpg"): return f"{R}/{d}/{k}.jpg",f"{R}/{q}/{k}.png"
     raise FileNotFoundError(k)
 def hd(p): return p.replace(f"{R}/",f"{R}/hd_",1)
@@ -104,3 +104,8 @@ class Clip:
         if f.shape[1]!=W: h=round(W/f.shape[1]*f.shape[0]); f=cv2.resize(f,(W,h),interpolation=cv2.INTER_LANCZOS4); a=max(0,(h-H)//2); f=f[a:a+H]
         if f.shape[0]!=H: f=cv2.resize(f,(W,H))
         return f.copy()
+
+class Port(Img):
+    """portret vertical: așezat în stânga, pe fundalul lui estompat"""
+    def __init__(s,id_,o):
+        p,_=paths(id_,o); im=cv2.imread(p); w,h=2048*S,1152*S; k=max(w/im.shape[1],h/im.shape[0]); b=cv2.resize(im,None,fx=k,fy=k); y=(b.shape[0]-h)//3; x=(b.shape[1]-w)//2; b=cv2.convertScaleAbs(cv2.GaussianBlur(b[y:y+h,x:x+w],(0,0),34*S),alpha=.36); hh=int(900*S); q=cv2.resize(im,(int(im.shape[1]*hh/im.shape[0]),hh),interpolation=cv2.INTER_AREA); x0,y0=250*S,126*S; q=q[:,:int(740*S)]; b[y0:y0+hh,x0:x0+q.shape[1]]=q; s.im=b; s.w,s.h=w,h; s.dfull=np.full((H,W),.5,np.float32); s.d=s.dfull-.5; s.lum=b.mean(); s.warm=np.zeros((270,480),np.float32)

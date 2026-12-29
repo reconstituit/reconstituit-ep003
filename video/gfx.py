@@ -42,190 +42,170 @@ def sil(c,x,y,s,col=(.10,.12,.14),a=1.,rim=INK,ra=.5):
     c.save(); c.translate(x,y); c.scale(s,s); c.new_path(); c.move_to(-105,200); c.curve_to(-105,90,-72,66,-30,52); c.curve_to(-22,46,-22,36,-28,22); c.curve_to(-52,-10,-48,-84,0,-86); c.curve_to(48,-84,52,-10,28,22); c.curve_to(22,36,22,46,30,52); c.curve_to(72,66,105,90,105,200); c.close_path()
     c.set_source_rgba(*col,a); c.fill_preserve(); c.set_source_rgba(*rim,ra*a); c.set_line_width(2.5); c.stroke(); c.restore()
 
-# --- timpul unui cuvânt, cu rezervă
+
 def at(T,l,w,df,after=-1.):
     try: return T(l,w,after)
     except KeyError: print("cuvânt lipsă",l,w); return df
-# --- harta reală (Natural Earth): granițe, Dunărea, calea ferată
 _G=None
-LOC=dict(zarnesti=(25.33,45.56,"ZĂRNEȘTI"),brasov=(25.61,45.66,"Brașov"),predeal=(25.58,45.50,"Predeal"),ploiesti=(26.02,44.93,""),chitila=(25.98,44.51,"CHITILA"),buc=(26.10,44.43,"București"),videle=(25.53,44.29,"RĂDULEȘTI"),giurgiu=(25.96,43.90,"GIURGIU"))
-RUTA=[(25.33,45.56),(25.47,45.60),(25.61,45.66),(25.57,45.58),(25.58,45.50),(25.54,45.41),(25.62,45.28),(25.72,45.13),(25.88,45.00),(26.02,44.93),(26.04,44.75),(26.00,44.60),(25.98,44.51),(25.96,44.44),(25.82,44.38),(25.66,44.31),(25.53,44.29),(25.60,44.18),(25.74,44.07),(25.86,43.99),(25.96,43.90)]
-OPR={"zarnesti":0,"brasov":2,"predeal":4,"chitila":12,"videle":16,"stanesti":19,"giurgiu":20}
-def geo():
+def geo(k):
     global _G
     if _G is None: _G=json.load(open(os.path.dirname(os.path.abspath(__file__))+"/harta.json"))
-    return _G
-def spl(P,n=10):
-    Q=[P[0]]+P+[P[-1]]; o=[]
-    for a,b,c_,d in zip(Q,Q[1:],Q[2:],Q[3:]):
-        for k in range(n): t=k/n; o.append(tuple(.5*(2*b[i]+(c_[i]-a[i])*t+(2*a[i]-5*b[i]+4*c_[i]-d[i])*t*t+(3*b[i]-a[i]-3*c_[i]+d[i])*t**3) for i in(0,1)))
-    return o+[P[-1]]
-RS=spl(RUTA)
-def cam(c0,s,ox=.5): return lambda lon,lat:(W*ox+(lon-c0[0])*math.cos(math.radians(44.7))*s,H/2-(lat-c0[1])*s)
-def harta(c,P,a=1.,z=1.):
-    G=geo(); c.set_line_join(cairo.LINE_JOIN_ROUND)
-    for k,f,al in(("ROU",(.20,.26,.31),.62),("BGR",(.14,.17,.20),.55)):
-        for q in G[k]:
-            c.new_path(); [c.line_to(*P(*p)) for p in q]; c.close_path(); c.set_source_rgba(*f,al*a); c.fill_preserve(); c.set_source_rgba(.78,.82,.86,.40*a); c.set_line_width(2.4); c.stroke()
-    for k,col,w,al in(("rau",(.30,.50,.66),2.2,.55),("rail",(.66,.70,.74),1.2,.20)):
-        c.set_source_rgba(*col,al*a); c.set_line_width(w); c.new_path()
-        for l in G[k]: c.new_sub_path(); [c.line_to(*P(*p)) for p in l]
-        c.stroke()
-def drum(c,P,p0,p1,col=ORG,a=1.,w=6,glow=True):
-    """porțiunea p0..p1 (0..1) din traseu"""
-    n=len(RS)-1; i0,i1=p0*n,p1*n
-    if i1<=i0: return
-    def q(i): k=min(n-1,int(i)); f=i-k; A,B_=RS[k],RS[k+1]; return P(A[0]+(B_[0]-A[0])*f,A[1]+(B_[1]-A[1])*f)
-    pts=[q(i0)]+[P(*RS[k]) for k in range(int(i0)+1,int(math.ceil(i1)))]+[q(i1)]
-    for ww,aa in(((w*3.6,.16),(w,1)) if glow else ((w,1),)):
-        c.new_path(); [c.line_to(*p) for p in pts]; c.set_source_rgba(*col,aa*a); c.set_line_width(ww); c.set_line_cap(cairo.LINE_CAP_ROUND); c.stroke()
-    return pts[-1]
-def pz(k): return OPR[k]*10/(len(RS)-1)
-def loc(c,P,k,t,s=None,sub=None,al="l",col=INK,z=54,r=9,dy=0,dx=26):
-    x,y=P(*RUTA[OPR[k]]); p=eo(t*3); 
-    if p<=0: return
-    pin(c,x,y,t,col,r); X=x+dx if al=="l" else x-dx; text(c,s or LOC[k][2],X,y+z*.34+dy,z,col,p,B,al,2)
+    return _G[k]
+def cam(c0,s,ox=.5,oy=.5): q=math.cos(math.radians(c0[1])); return lambda lon,lat:(W*ox+(lon-c0[0])*q*s,H*oy-(lat-c0[1])*s)
+def harta(c,P,k="apr",hl={},a=1.,lw=1.8):
+    c.set_line_join(cairo.LINE_JOIN_ROUND)
+    for n,R in geo(k).items():
+        h=hl.get(n)
+        for q in R:
+            c.new_path(); [c.line_to(*P(*p)) for p in q]; c.close_path(); c.set_source_rgba(*(h or (.21,.27,.32)),(.55 if h else .62)*a); c.fill_preserve(); c.set_source_rgba(*(h or (.74,.79,.84)),(.95 if h else .38)*a); c.set_line_width(lw*(1.4 if h else 1)); c.stroke()
+def lbl(c,P,lon,lat,s,t,sub=None,al="l",col=INK,z=54,r=9,dx=26,dy=0,pinc=None):
+    x,y=P(lon,lat); p=eo(t*3)
+    if p<=0: return x,y
+    if r: pin(c,x,y,t,pinc or col,r)
+    X=x+dx if al=="l" else x-dx if al=="r" else x; text(c,s,X,y+z*.34+dy,z,col,p,B,al,2)
     if sub: text(c,sub,X,y+z*.34+dy+42,38,INK if col!=INK else GREY,p,MD,al)
-def schema(c,a): text(c,"hartă reală, traseu aproximativ",W-70,H-56,24,GREY,.8*a,MONO,"r",sh=False)
-# --- semne
-def fuze(c,x,y,s,col=INK,a=1.):
-    """focos schematic: con cu inele"""
-    c.save(); c.translate(x,y); c.scale(s,s); c.set_source_rgba(*col,a); c.new_path(); c.move_to(-3,-34); c.curve_to(-1,-38,1,-38,3,-34); c.line_to(13,14); c.line_to(-13,14); c.close_path(); c.fill(); rect(c,-15,17,30,5,col,a); rect(c,-13,24,26,9,col,a); c.restore()
-def lada(c,x,y,s,col=INK,a=1.,fill=.18):
-    c.save(); c.translate(x,y); c.scale(s,s); rect(c,-58,-22,116,44,col,fill*a); rect(c,-58,-22,116,44,col,a,3)
-    for q in(-7,8): line(c,-58,q,58,q,col,.5*a,1.5)
-    for q in(-40,40): rect(c,q-6,-22,12,44,col,.35*a)
+    return x,y
+def arc(c,p0,p1,u,h,col=ORG,w=6,a=1.,dash=None):
+    n=80; pts=[]
+    for i in range(int(n*u)+1): v=i/n; pts.append((p0[0]+(p1[0]-p0[0])*v,p0[1]+(p1[1]-p0[1])*v-h*math.sin(math.pi*v)))
+    if len(pts)<2: return pts[-1] if pts else p0
+    c.set_dash(dash or [])
+    for ww,aa in((w*3.4,.15),(w,1)): c.new_path(); [c.line_to(*q) for q in pts]; c.set_source_rgba(*col,aa*a); c.set_line_width(ww); c.stroke()
+    c.set_dash([]); return pts[-1]
+HAV=(-82.35,23.14); KW=(-81.80,24.56); MIA=(-80.2,25.77); GT=(-75.15,19.95); TPA=(-82.5,27.85); JAX=(-81.88,30.2); CAR=(-66.9,10.5)
+def jet(c,x,y,s,ang,col=INK,a=1.):
+    c.save(); c.translate(x,y); c.rotate(ang); c.scale(s,s); c.new_path(); P=[(38,0),(22,-5),(6,-7),(-14,-28),(-22,-28),(-15,-8),(-26,-7),(-35,-17),(-40,-17),(-36,0)]; c.move_to(*P[0]); [c.line_to(*p) for p in P[1:]]; [c.line_to(x_,-y_) for x_,y_ in P[::-1]]; c.close_path(); c.set_source_rgba(*col,a); c.fill(); c.restore()
+def cist(c,x,y,s,col=INK,a=1.):
+    c.save(); c.translate(x,y); c.scale(s,s); c.set_source_rgba(*col,a); c.new_path(); P=[(46,0),(38,-6),(12,-7),(-12,-44),(-22,-44),(-8,-7),(-34,-6),(-44,-20),(-51,-20),(-46,0)]; c.move_to(*P[0]); [c.line_to(*p) for p in P[1:]]; [c.line_to(x_,-y_) for x_,y_ in P[::-1]]; c.close_path(); c.fill(); c.restore()
+def drona(c,x,y,s,col=INK,a=1.):
+    c.save(); c.translate(x,y); c.scale(s,s); c.set_source_rgba(*col,a); c.new_path(); P=[(0,-22),(6,-14),(8,-2),(34,14),(34,20),(6,15),(4,20),(-4,20),(-6,15),(-34,20),(-34,14),(-8,-2),(-6,-14)]; c.move_to(*P[0]); [c.line_to(*p) for p in P[1:]]; c.close_path(); c.fill(); c.restore()
+def bomb(c,x,y,s,ang=0,w=1.,col=INK,a=1.):
+    """GBU-39 schematic: corp subțire, aripi care se deschid (w 0..1), aripioare"""
+    c.save(); c.translate(x,y); c.rotate(ang); c.scale(s,s); c.set_line_width(2)
+    for sg in(-1,1): c.new_path(); q=w*78; c.move_to(14,sg*5); c.line_to(-4,sg*(5+q)); c.line_to(-12,sg*(5+q)); c.line_to(-4,sg*5); c.close_path(); c.set_source_rgba(*col,.55*a); c.fill()
+    c.new_path(); c.move_to(100,0); c.curve_to(92,-9,80,-10,70,-10); c.line_to(-78,-10); c.line_to(-90,-6); c.line_to(-90,6); c.line_to(-78,10); c.line_to(70,10); c.curve_to(80,10,92,9,100,0); c.close_path(); c.set_source_rgba(*col,a); c.fill()
+    for sg in(-1,1): c.new_path(); c.move_to(-70,sg*9); c.line_to(-88,sg*24); c.line_to(-94,sg*24); c.line_to(-88,sg*6); c.close_path(); c.fill()
     c.restore()
-def vagon(c,x,y,s,col=INK,a=1.,open_=0.,k13=False,w=230):
-    c.save(); c.translate(x,y); c.scale(s,s); c.new_path(); r=16; c.arc(-w/2+r,-86+r,r,math.pi,1.5*math.pi); c.arc(w/2-r,-86+r,r,1.5*math.pi,0); c.line_to(w/2,0); c.line_to(-w/2,0); c.close_path(); c.set_source_rgba(*col,(.26 if not k13 else .34)*a); c.fill_preserve(); c.set_source_rgba(*col,a); c.set_line_width(3); c.stroke()
-    n=int(w/23)
-    for i in range(1,n): line(c,-w/2+i*w/n,-70,-w/2+i*w/n,-4,col,.35*a,1.6)
-    if open_>0: rect(c,w*.06,-72,w*.38*open_,70,(.02,.03,.04),.96*a); rect(c,w*.06,-72,w*.38*open_,70,ORG,a,3)
-    for q in(-w*.36,-w*.24,w*.24,w*.36): circ(c,q,13,10,col,a,3)
-    line(c,-w/2-9,2,w/2+9,2,col,a,4); c.restore()
-def loco(c,x,y,s,col=INK,a=1.):
-    c.save(); c.translate(x,y); c.scale(s,s); c.new_path(); c.move_to(-110,0); c.line_to(-110,-76); c.line_to(88,-76); c.line_to(112,-34); c.line_to(112,0); c.close_path(); c.set_source_rgba(*col,.45*a); c.fill_preserve(); c.set_source_rgba(*col,a); c.set_line_width(3); c.stroke(); rect(c,70,-64,24,24,col,.8*a)
-    for q in(-84,-58,-32,32,58,84): circ(c,q,13,11,col,a,3)
-    c.restore()
-def cifra(c,n,s,t,sub=None,col=ORG,y=640,z=470,a0=0.,unit=""):
-    a=eo(pr(t,a0,.3)); k=1.06-.06*a; text(c,n+unit,W/2,y,z*k,col,a,B,"c"); text(c,s,W/2,y+104,72,INK,eo(pr(t,a0+.18,.35)),SB,"c",4)
-    if sub: text(c,sub,W/2,y+168,46,GREY,eo(pr(t,a0+.35,.35)),MD,"c",1)
+def ceasf(c,x,y,r,h,m,a=1.,col=INK):
+    circ(c,x,y,r,(.04,.05,.07),.72*a); circ(c,x,y,r,col,a,6)
+    for i in range(60):
+        g=i*math.pi/30; l=.16 if i%5==0 else .06; line(c,x+math.sin(g)*r*.93,y-math.cos(g)*r*.93,x+math.sin(g)*r*(.93-l),y-math.cos(g)*r*(.93-l),col,(.95 if i%5==0 else .4)*a,5 if i%5==0 else 2)
+    for g,l,w,cc in(((h%12+m/60)*math.pi/6,.52,13,col),(m*math.pi/30,.80,8,ORG)): line(c,x,y,x+math.sin(g)*r*l,y-math.cos(g)*r*l,cc,a,w)
+    circ(c,x,y,13,ORG,a)
+def big(c,s,x,y,z,t,a0=0.,col=ORG,al="c",sub=None,sz=64): p=eo(pr(t,a0,.3)); text(c,s,x,y,z*(1.05-.05*p),col,p,B,al); (text(c,sub,x,y+sz*1.35,sz,INK,eo(pr(t,a0+.15,.3)),SB,al,2) if sub else None)
+def sub_(c,s,t,a0=.5,y=H-70): text(c,s,W/2,y,34,GREY,eo(pr(t,a0,.4)),MD,"c",1)
 # ================== grafice
-def zece(c,t,d,T):
-    for i in range(10): sil(c,195+i*170,650,.92,(.10,.13,.17),eo(pr(t,i*.05,.3)),INK,.5)
-    text(c,"10 JANDARMI",W/2,300,190,ORG,eo(pr(t,at(T,"a5","10",.0)-.05,.3)),B,"c",6); text(c,"pe un singur tren",W/2,372,56,INK,eo(pr(t,.35,.35)),MD,"c",1)
-def harta1(c,t,d,T):
-    a=eo(t/.4); u=eo(t/d); P=cam((25.72-.05*u,44.70+.01*u),478+12*u); harta(c,P,a); drum(c,P,0,1,INK,.22*a,4,False)
-    q=at(T,"b1","refaci",2.4); k=1-eo(pr(t,.35,max(1.2,d-1.0))); drum(c,P,k,1)
-    loc(c,P,"giurgiu",t,sub="lipsa e descoperită",col=RED); loc(c,P,"predeal",t-1.7,"PREDEAL",al="r",z=40,r=6); loc(c,P,"zarnesti",t-2.1,sub="de aici pleacă trenul",al="r",col=ORG); x,y=P(*LOC["buc"][:2]); circ(c,x,y,26,INK,.10*a); text(c,"București",x+36,y+12,40,GREY,a,MD); text(c,"BULGARIA",P(26.5,43.72)[0],P(26.5,43.72)[1],44,GREY,.7*a,SB,"c",8); schema(c,a)
-def racheta(c,t,d,T):
-    a=eo(t/.4); y=560; x0,x1=300,1500; c.save(); c.translate(0,-6*eo(t/d))
-    c.new_path(); c.rectangle(x0,y-46,x1-x0-170,92); c.set_source_rgba(.62,.66,.70,.30*a); c.fill_preserve(); c.set_source_rgba(*INK,a); c.set_line_width(3); c.stroke()
-    for q in(x0+330,x0+640,x0+980): line(c,q,y-46,q,y+46,INK,.5*a,2)
-    for s in(-1,1):
-        c.new_path(); c.move_to(x0+10,y+s*46); c.line_to(x0+190,y+s*46); c.line_to(x0+90,y+s*120); c.line_to(x0-20,y+s*120); c.close_path(); c.set_source_rgba(.62,.66,.70,.30*a); c.fill_preserve(); c.set_source_rgba(*INK,a); c.stroke()
-    g=eo(pr(t,.45,.5)); c.translate(34*g,0); c.new_path(); c.move_to(x1-166,y-46); c.line_to(x1-40,y-22); c.curve_to(x1+8,y-14,x1+8,y+14,x1-40,y+22); c.line_to(x1-166,y+46); c.close_path(); c.set_source_rgba(*ORG,(.35+.5*g)*a); c.fill_preserve(); c.set_source_rgba(*ORG,a); c.set_line_width(4); c.stroke(); c.restore()
-    p=eo(pr(t,.7,.4)); line(c,x1-52,y-70,x1-52,y-190,ORG,p,4,p); text(c,"FOCOSUL",x1-52,y-215,110,ORG,p,B,"c",4); text(c,"racheta, schematic",W/2-200,y+230,44,GREY,a,MD,"c",1)
-def doi(c,t,d,T):
-    q=at(T,"b7","2",2.); text(c,"REGULA",W/2,230,56,ORG,eo(t/.35),SB,"c",8)
-    for i in range(4):
-        x=330+i*420; a=eo(pr(t,i*.10,.35)); vagon(c,x,760,1.55,INK,a)
-        for j in(0,1): sil(c,x-62+j*124,520,.62,(.12,.16,.20),eo(pr(t,q-.05+i*.13+j*.06,.3)),ORG,.9)
-    text(c,"2 JANDARMI LA FIECARE VAGON",W/2,960,84,INK,eo(pr(t,q,.4)),B,"c",3)
-def harta2(c,t,d,T):
-    u=eo(t/d); a=eo(t/.35); P=cam((25.86-.18*u,44.62-.22*u),760+260*u); harta(c,P,a); drum(c,P,0,1,INK,.22*a,4,False); drum(c,P,0,pz("chitila")+(pz("videle")-pz("chitila"))*eo(pr(t,.1,1.3))); x,y=P(*LOC["buc"][:2]); circ(c,x,y,60,INK,.10*a); text(c,"București",x+74,y+14,48,GREY,a,MD); loc(c,P,"videle",t-1.1,sub="județul Teleorman",al="r",col=ORG,z=84); schema(c,a)
-def _axa(c,t,a,pct=True):
-    y=600; line(c,190,y,1730,y,INK,.75*a,5,eo(t/1.1)); R=[(250,"BRAȘOV","plecare, ~02:00"),(520,"PREDEAL","o oră"),(1110,"RĂDULEȘTI","aproape 3 ore"),(1440,"STĂNEȘTI","15 minute"),(1680,"GIURGIU","15:30")]
-    ex=[640,730,815,905,990,1290]
-    for i,(x,s,u) in enumerate(R):
-        p=eo(pr(t,.15+i*.16,.35)); (circ(c,x,y,15*p,ORG,1) if pct or i==0 else None); text(c,s,x,y-70,50,INK,p*a,B,"c",1); text(c,u,x,y-28 if 0 else y+74,40,GREY,p*a,MD,"c")
-    return y,ex,R
-def opriri(c,t,d,T):
-    y,ex,R=_axa(c,t,1.); q=at(T,"c5","10",1.1)
-    for i,x in enumerate(ex): circ(c,x,y,10*eo(pr(t,q+i*.12,.25)),INK,1)
-    p=eo(pr(t,q-.05,.35)); text(c,"~10 OPRIRI ȘI ÎNCETINIRI",W/2,330,130,ORG,p,B,"c",3); text(c,"sâmbătă, 16 iulie 2011",W/2,880,46,GREY,eo(pr(t,.6,.4)),MD,"c",1)
-def opriri2(c,t,d,T):
-    y,ex,R=_axa(c,t+9,.45,False); X=sorted(ex+[r[0] for r in R[1:]]); n=len(X); k=int(cl(t/.34,0,n-1)); x=X[k]
-    for i,q in enumerate(X): text(c,"?",q,y+22,72,ORG,1 if i<=k else .15,B,"c")
-    f=eo(pr(t,k*.34,.2)); vagon(c,W/2,370,2.3,INK,eo(t/.3),open_=eo(pr(t,.25,.7)),k13=True); text(c,"13",W/2-130,340,96,INK,eo(t/.3),B,"c"); circ(c,x,y,34+10*f,ORG,.9*(1-.5*f),4); text(c,"ORICARE DINTRE ELE",W/2,890,84,INK,eo(pr(t,.3,.4)),B,"c",3)
-def litri(c,t,d,T): cifra(c,"70",  "LITRI DE MOTORINĂ",t,"recunoscuți de mecanic")
-def ipoteza(c,t,d,T):
-    a=eo(t/.3); c.save(); c.translate(W/2,H/2); c.scale(1+.03*t/d,1+.03*t/d); text(c,"IPOTEZA DIN PRIMELE ZILE",W/2-W/2,-40,150,INK,a,B,"c",4); line(c,-430,6,430,6,ORG,a,6,eo(pr(t,.2,.5))); text(c,"nu s-a confirmat",0,96,70,ORG,eo(pr(t,.5,.4)),SB,"c",2); c.restore()
-def _grila(c,n,lit,x0,y0,col,p,per=16,dx=92,dy=104,s=1.05):
-    for k in range(n): a=eo((p*(n+14)-k)/10); fuze(c,x0+(k%per)*dx,y0+(k//per)*dy,s,col if k<lit else GREY,a if k<lit else .3*a)
-def n64(c,t,d,T):
-    q=at(T,"e1","64",.8); text(c,"64",420,640,460,ORG,eo(pr(t,q-.1,.3)),B,"c"); text(c,"de focoase",420,730,70,INK,eo(pr(t,q+.1,.3)),SB,"c",2); _grila(c,64,64,880,250,INK,cl(t/1.1),8,112,88,1.0)
-def mm122(c,t,d,T):
-    a=eo(t/.35); x,y=620,560; circ(c,x,y,235,(.05,.06,.08),.75*a); circ(c,x,y,235,INK,a,6,eo(t/.8)); circ(c,x,y,205,INK,.35*a,2)
-    for i in range(24): g=i*math.pi/12; line(c,x+math.cos(g)*205,y+math.sin(g)*205,x+math.cos(g)*222,y+math.sin(g)*222,INK,.5*a,2)
-    p=eo(pr(t,.3,.5)); line(c,x-235*p,y,x+235*p,y,ORG,1,5); [line(c,x+s*235*p,y-22,x+s*235*p,y+22,ORG,p,5) for s in(-1,1)]; text(c,"122 mm",980,610,230,ORG,eo(pr(t,.35,.35)),B); text(c,"diametrul rachetei",988,690,64,INK,eo(pr(t,.55,.35)),MD)
-def n80(c,t,d,T):
-    q=at(T,"e7","80",1.45); z=eo(pr(t,q-.05,.25)); text(c,"64",420,600,430,GREY if z>.1 else INK,eo(t/.3)*(1-.65*z),B,"c"); line(c,190,455,650,455,RED,.95,16,eo(pr(t,max(.1,q-.75),.3))); text(c,"80",1250,650,560*(1.1-.1*z),ORG,z,B,"c"); text(c,"DE FOCOASE",1250,750,76,INK,eo(pr(t,q+.12,.3)),SB,"c",4); text(c,"4 lăzi × 20",1250,815,52,GREY,eo(pr(t,q+.3,.3)),MD,"c",1)
-def sud(c,t,d,T):
-    q0=at(T,"f5","Rădulești,",2.1); q=at(T,"f5","sud,",3.2); a=eo(t/.4); u=eo(t/d); P=cam((25.70,44.28-.10*u),900+80*u); harta(c,P,a); drum(c,P,0,1,INK,.22*a,4,False); drum(c,P,pz("videle"),pz("videle")+(1-pz("videle"))*eo(pr(t,q-.2,1.6)),RED); x,y=P(*LOC["buc"][:2]); circ(c,x,y,66,INK,.10*a); text(c,"București",x+80,y+14,50,GREY,a,MD)
-    loc(c,P,"videle",t-q0+.15,sub="sigiliile, întregi (spun jandarmii)",al="r",col=INK,z=66); loc(c,P,"giurgiu",t-q-.6,sub="ușa e găsită deschisă",col=RED,z=66); p=eo(pr(t,q+.3,.4)); text(c,"SPRE SUD",P(25.98,44.12)[0]+40,P(25.98,44.12)[1],110,RED,p,B,tr=4); schema(c,a)
-def nord(c,t,d,T):
-    q=at(T,"f6","nord.",1.4); a=eo(t/.25); u=eo(t/d); P=cam((25.70,44.26+.10*u),940); harta(c,P,a); drum(c,P,0,1,INK,.22*a,4,False); drum(c,P,pz("videle"),1,RED,.55); x,y=P(*LOC["buc"][:2]); circ(c,x,y,66,INK,.10*a); text(c,"București",x+80,y+14,50,GREY,a,MD); loc(c,P,"videle",t+1,al="r",z=50); loc(c,P,"giurgiu",t+1,z=50,col=RED); loc(c,P,"chitila",t-q+.25,sub="aici apar lăzile",al="r",col=ORG,z=96,r=13); schema(c,a)
-def n19(c,t,d,T):
-    q=at(T,"g5","20.",.8); text(c,"19",470,640,460,INK,eo(t/.3),B,"c"); text(c,"din 20",470,735,84,ORG,eo(pr(t,q-.1,.3)),SB,"c",2)
-    for k in range(20):
-        x,y=960+(k%5)*165,300+(k//5)*165; a=eo((cl(t/.8)*30-k)/8)
-        if k<19: fuze(c,x,y,1.75,INK,a)
-        else: p=eo(pr(t,q,.3)); fuze(c,x,y,1.75,ORG,.18*p); circ(c,x,y,66,ORG,p*(.7+.3*math.sin(t*5)),4); text(c,"?",x,y+26,84,ORG,p,B,"c")
-def harta3(c,t,d,T):
-    q=at(T,"g8","Chitila",3.2); r=at(T,"g8","rădulești.",q+1.6); a=eo(t/.4); u=eo(t/d); P=cam((25.80-.02*u,44.62-.14*u),640+190*u); harta(c,P,a); drum(c,P,0,1,INK,.22*a,4,False)
-    p=pz("chitila")*eo(pr(t,.3,max(.8,q-.3)))+(pz("videle")-pz("chitila"))*eo(pr(t,r-.75,.9)); e=drum(c,P,0,p)
-    if e: circ(c,*e,13,INK,1)
-    x,y=P(*LOC["buc"][:2]); circ(c,x,y,46,INK,.10*a); text(c,"București",x+60,y+14,44,GREY,a,MD)
-    k=eo(pr(t,q-.05,.3)); loc(c,P,"chitila",t-q+.1,col=ORG,z=84,r=12,dy=-26,dx=34); X,Y=P(*RUTA[OPR["chitila"]]); text(c,"1",X-70,Y+20,120,ORG,k,B,"c"); m=eo(pr(t,r-.05,.3)); loc(c,P,"videle",t-r+.1,al="r",z=84,r=12,dx=34,dy=60); X,Y=P(*RUTA[OPR["videle"]]); text(c,"2",X+66,Y+34,120,INK,m,B,"c"); schema(c,a)
+def ceas(c,t,d,T): a=eo(t/.35); ceasf(c,480,540,285,1,25,a); big(c,"01:25",1330,590,330,t,.15,INK,sub="28 decembrie, ora Washingtonului",sz=56)
+def harta_port(c,t,d,T):
+    u=eo(t/d); a=eo(t/.35); z=300+900*u*u; c0=(-82.2+(HAV[0]+82.2)*u,24.6+(23.18-24.6)*u); P=cam(c0,z); harta(c,P,"apr",{"CUB":(.95,.62,.30)},a); q=at(T,"a2","portul",2.9)
+    x,y=P(*HAV); k=max(0,t-q+.15)
+    for i in range(3):
+        v=(k*.9-i*.33)
+        if v>0: circ(c,x,y,20+230*(v%1),RED,.7*(1-v%1),5)
+    pin(c,x,y,t,RED,13); text(c,"HAVANA",x+40,y+72,96,INK,a,B,tr=3); text(c,"01:57",x+40,y-52,150,RED,eo(pr(t,q-.1,.3)),B); text(c,"32 de minute mai târziu",120,150,60,ORG,eo(t/.3),SB,tr=1)
+def cifre(c,t,d,T):
+    for i,(n,s,w,f) in enumerate((("4","AVIOANE","4",lambda x,y,p:[jet(c,x-150+k*100,y,1.15,-math.pi/2,INK,p) for k in range(4)]),("32","DE BOMBE","32",lambda x,y,p:[bomb(c,x-168+(k%16)*22.4,y-26+(k//16)*62,.26,-math.pi/2,0,INK,p) for k in range(32)]),("4","DEPOZITE","4",lambda x,y,p:[(rect(c,x-178+k*96,y-26,72,54,INK,.85*p),c.new_path(),c.move_to(x-184+k*96,y-26),c.line_to(x-142+k*96,y-54),c.line_to(x-100+k*96,y-26),c.close_path(),c.set_source_rgba(*INK,.85*p),c.fill()) for k in range(4)]))):
+        q=max(.0,at(T,"a3",w+(" " if 0 else ""),[0,1.4,3.][i],-1. if i<2 else 1.5)-.05); p=eo(pr(t,q,.3)); x=360+i*600; text(c,n,x,560,360,ORG,p,B,"c"); text(c,s,x,650,66,INK,p,SB,"c",3); f(x,780,p)
+        if i: line(c,x-300,330,x-300,800,INK,.22,2,eo(t/.5))
+def inapoi(c,t,d,T):
+    a=eo(t/.3); u=eo(t/(d-.6)); L_=["DECEMBRIE","NOIEMBRIE","OCTOMBRIE","SEPTEMBRIE","AUGUST","IULIE","IUNIE","MAI","APRILIE","MARTIE","FEBRUARIE","IANUARIE"]; f=u*11
+    for i,s in enumerate(L_):
+        dy=(i-f); 
+        if abs(dy)<2.6: k=max(0,1-abs(dy)/2.6); text(c,s,W/2,570+dy*170,60+130*k*k,ORG if abs(dy)<.5 else INK,a*k*k,B,"c",4)
+    text(c,"2026",W/2,200,70,GREY,a,SB,"c",6)
+def venezuela(c,t,d,T):
+    u=eo(t/d); a=eo(t/.35); P=cam((-73.5+2*u,14.5-1.5*u),44+8*u); harta(c,P,"larg",{"VEN":RED,"CUB":(.95,.62,.30)},a); lbl(c,P,*CAR,"CARACAS",t-.2,"3 ianuarie: Maduro, capturat",col=INK,z=66,pinc=RED,al="l",dx=34); x,y=P(-79,21.8); text(c,"CUBA",x,y-34,56,INK,a,B,"c",3)
+def petrol(c,t,d,T):
+    a=eo(t/.35); u=eo(t/d); P=cam((-74.5,15.8),50+2*u); harta(c,P,"larg",{"VEN":(.55,.60,.66),"CUB":(.95,.62,.30)},a); p0=P(-66.6,10.8); p1=P(-79.4,22.0); q=at(T,"b3","nu",4.2); cut=eo(pr(t,max(2.6,q-1.6),.3)); e=arc(c,p0,p1,eo(pr(t,.2,1.2)),150,ORG if cut<.5 else RED,8,1-.55*cut,[22,14] if cut>.5 else None)
+    for k in range(6):
+        v=((t*.32+k/6)%1); 
+        if cut<.5 and t>1.0: circ(c,p0[0]+(p1[0]-p0[0])*v,p0[1]+(p1[1]-p0[1])*v-150*math.sin(math.pi*v),11,INK,.95)
+    mx,my=(p0[0]+p1[0])/2,(p0[1]+p1[1])/2-150; [line(c,mx-46,my-46*s,mx+46,my+46*s,RED,cut,16,cut) for s in(-1,1)]; text(c,"VENEZUELA",p0[0],p0[1]+110,60,INK,a,B,"c",3); text(c,"CUBA",p1[0]-10,p1[1]-46,64,INK,a,B,"c",3); text(c,"PETROL",mx+90,my-20,76,ORG if cut<.5 else RED,eo(pr(t,.5,.4)),B,tr=4)
+def satelit(c,t,d,T): text(c,"22 MARTIE 2026",120,H-150,84,INK,eo(t/.3),B,tr=2); text(c,"Cuba văzută din satelit, după a doua cădere a rețelei",122,H-100,40,INK,eo(pr(t,.2,.3)),MD); text(c,"Imagine: CSU/CIRA și NOAA/NESDIS",W-70,84,28,INK,.9,MD,"r")
+def satelit2(c,t,d,T): text(c,"NICIO BOMBĂ ÎNCĂ",W/2,H/2+40,170,INK,eo(pr(t,.2,.4)),B,"c",6); line(c,W/2-420,H/2+86,W/2+420,H/2+86,ORG,1,5,eo(pr(t,.4,.5)))
+def d300(c,t,d,T):
+    q=at(T,"c2","300",.4); a=eo(pr(t,max(0,q-.1),.3)); r=random.Random(2)
+    for k in range(300): x=250+(k%30)*49; y=215+(k//30)*66; drona(c,x,y,.62,INK,.32*eo((cl(t/1.4)*340-k)/20))
+    rect(c,W/2-420,400,840,330,(.02,.03,.04),.78*a); text(c,"300+",W/2,620,290,ORG,a,B,"c"); text(c,"DE DRONE, potrivit Axios",W/2,700,58,INK,eo(pr(t,q+.2,.3)),SB,"c",2)
+def km150(c,t,d,T):
+    u=eo(t/d); a=eo(t/.35); P=cam((-81.6,24.15+.05*u),215+25*u); harta(c,P,"apr",{"CUB":(.95,.62,.30),"USA":(.36,.52,.68)},a); q=at(T,"c4","150",3.2); A=P(-81.9,23.18); B_=P(-81.55,24.62); p=eo(pr(t,.8,1.0)); line(c,*A,A[0]+(B_[0]-A[0])*p,A[1]+(B_[1]-A[1])*p,ORG,1,7); [circ(c,*z,12,ORG,1) for z in(A,B_) if p>.9 or z==A]; text(c,"~150 km",A[0]+70,(A[1]+B_[1])/2+40,150,ORG,eo(pr(t,q-.1,.3)),B); text(c,"FLORIDA",P(-81.3,26.3)[0],P(-81.3,26.3)[1],74,INK,a,B,"c",4); text(c,"CUBA",P(-80.2,22.35)[0],P(-80.2,22.35)[1],74,INK,a,B,"c",4); lbl(c,P,*HAV,"Havana",t,z=44,al="r",r=8); schema(c,a)
+def schema(c,a): text(c,"hartă: Natural Earth",W-70,H-56,24,GREY,.8*a,MONO,"r",sh=False)
+def cuvinte(c,t,d,T):
+    text(c,"CUBA",W/2-40,560,300,INK,eo(pr(t,max(0,at(T,"c7","Cuba",.7)-.1),.3)),B,"r",6); text(c,"+",W/2,530,170,GREY,eo(pr(t,.9,.3)),B,"c"); text(c,"RACHETĂ",W/2+50,560,200,ORG,eo(pr(t,at(T,"c7","rachetă",1.4)-.1,.3)),B,"l",4)
 def doua(c,t,d,T):
-    q=at(T,"g10","ori",2.4,1.); 
-    for i,(s,u,t0,col) in enumerate((("LĂZILE S-AU ÎNTORS","de la sud, înapoi la Chitila",.05,INK),("UȘA ERA DEJA DESCHISĂ","și la Rădulești n-a văzut nimeni",q-.05,ORG))):
-        x=490+i*940; p=eo(pr(t,t0,.35)); dim=1-.55*eo(pr(t,q,.4)) if i==0 else 1; text(c,"AB"[i],x,330,130,col,p*dim,B,"c")
-        if i==0:
-            for k in range(4): lada(c,x-150+(k%2)*300+0,480+(k//2)*110,1.15,INK,p*dim)
-            c.save(); c.translate(x,535); f=40*math.sin(min(1,t/2)*math.pi); line(c,120,0,-120,0,INK,.8*p*dim,7); line(c,-120,0,-84,-28,INK,.8*p*dim,7); line(c,-120,0,-84,28,INK,.8*p*dim,7); c.restore()
-        else: vagon(c,x,620,2.3,INK,p,open_=eo(pr(t,q+.5,.6)),k13=True); text(c,"13",x-130,590,96,INK,p,B,"c")
-        text(c,s,x,780,78,col if i else INK,p*dim,B,"c",2); text(c,u,x,840,44,GREY,p*dim,MD,"c")
-    line(c,W/2,300,W/2,860,INK,.3,3,eo(pr(t,.2,.6)))
-def varste(c,t,d,T):
-    q=at(T,"h11","12.",2.5); 
-    for n,x,t0 in(("15",560,at(T,"h11","15",.6)),("12",1360,q)): p=eo(pr(t,t0-.08,.35)); text(c,n,x,650,470,ORG if n=="12" else INK,p,B,"c"); text(c,"ANI",x,755,84,INK,p,SB,"c",8)
-    text(c,"potrivit procurorilor",W/2,930,46,GREY,eo(pr(t,1.0,.4)),MD,"c",1)
-def kile(c,t,d,T):
-    q=at(T,"h12","25.",2.6); z=eo(pr(t,q-.05,.35)); text(c,"„peste 100 kg”",W/2,330,130,GREY,eo(t/.3)*(1-.35*z),B,"c"); text(c,"ce scrisese presa",W/2,390,44,GREY,eo(pr(t,.15,.3)),MD,"c"); line(c,W/2-400,290,W/2+400,290,RED,.9,12,eo(pr(t,max(.3,q-.7),.35))); lada(c,420,700,2.7,INK,z); text(c,"~25 kg",1180,770,300,ORG,z,B,"c"); text(c,"calculul nostru",1180,850,54,INK,eo(pr(t,q+.15,.3)),MD,"c")
-def kile2(c,t,d,T):
-    q=at(T,"h12a","14",1.6); r=at(T,"h12a","Restul",3.1); x0,wd,y=260,1400,560; p=eo(pr(t,q-.1,.5)); z=eo(pr(t,r,.5)); text(c,"O LADĂ, ~25 kg",W/2,270,84,INK,eo(t/.3),B,"c",3)
-    rect(c,x0,y,wd,150,INK,.10); rect(c,x0,y,wd*.56*p,150,ORG,.95); rect(c,x0+wd*.56,y,wd*.44*z,150,(.42,.46,.36),.95); rect(c,x0,y,wd,150,INK,.8,3)
-    for k in range(20): fuze(c,x0+42+k*37.5,y-56,.72,ORG,eo((cl(t/1.2)*28-k)/8))
-    text(c,"20 de focoase",x0,y+226,66,ORG,p,B); text(c,"~14 kg",x0,y+292,58,INK,p,SB); text(c,"lemn și tablă",x0+wd,y+226,66,(.70,.76,.60),z,B,"r"); text(c,"~11 kg",x0+wd,y+292,58,INK,z,SB,"r")
-def peste100(c,t,d,T):
-    a=eo(t/.35); u=eo(t/d); P=cam((25.62,44.24-.04*u),900); harta(c,P,a); drum(c,P,0,pz("chitila"),INK,.35*a,4,False); e=drum(c,P,pz("chitila"),pz("chitila")+(1-pz("chitila"))*eo(pr(t,.2,2.2)),ORG); circ(c,*e,14,INK,1); loc(c,P,"chitila",t+1,sub="ușa se deschide",col=ORG,z=60,dy=-30); loc(c,P,"giurgiu",t-2.1,sub="cineva observă",col=RED,z=60); text(c,"PESTE",170,430,80,INK,eo(pr(t,.4,.3)),SB,tr=4); text(c,"100 km",160,610,220,ORG,eo(pr(t,.5,.35)),B); text(c,"dacă procurorii au dreptate",170,680,52,INK,eo(pr(t,.8,.35)),MD); schema(c,a)
-def neaflat(c,t,d,T):
-    a=eo(t/.35)
-    for i,(s,u) in enumerate((("SUSPECȚII","unul trimis în judecată, minor"),("JANDARMII","trimiși în judecată, 2013"))):
-        y=360+i*190; p=eo(pr(t,i*.2,.35)); text(c,s,330,y,96,INK,p,B,tr=3); text(c,u,334,y+52,44,GREY,p,MD); q=eo(pr(t,.6+i*.3,.3)); w=tw(c,"SENTINȚA: NEGĂSITĂ",B,66,2); rect(c,1590-w-50,y-62,w+50,92,ORG,.16*q); rect(c,1590-w-50,y-62,w+50,92,ORG,q,3); text(c,"SENTINȚA: NEGĂSITĂ",1590-25,y+7,66,ORG,q,B,"r",2)
-    line(c,330,460,1590,460,INK,.2,2,a); text(c,"nevinovați până la proba contrarie",W/2,830,60,INK,eo(pr(t,1.4,.4)),SB,"c",2)
-def n1(c,t,d,T):
-    q=at(T,"k5","lipsea.",1.2)
-    for k in range(80):
-        x,y=330+(k%16)*84,290+(k//16)*118; L=k!=79
-        if L: fuze(c,x,y,1.2,GREY,.42*eo(t/.3))
-        else: p=eo(pr(t,.3,.35)); fuze(c,x,y,1.2,ORG,1); circ(c,x,y,58,ORG,p*(.75+.25*math.sin(t*5)),4)
-    text(c,"79 GĂSITE  ·  1 LIPSĂ",W/2,980,92,INK,eo(pr(t,.45,.35)),B,"c",4)
+    for i,(s,u,col) in enumerate((("WASHINGTON","„Un program de arme de atac”",(.45,.70,.92)),("HAVANA","„O înscenare, ca pretext”",ORG))):
+        x=510+i*900; p=eo(pr(t,.1+i*.5,.4)); text(c,s,x,440,120,col,p,B,"c",4); text(c,u,x,530,54,INK,p,MD,"c")
+        q=eo(pr(t,1.2,1.6)); c.new_path(); X=W/2; c.move_to(X,H-60); c.curve_to(X,H-220,x,H-190,x+(i*2-1)*160*1.,620); 
+        c.set_dash([1400*q,2000]); c.set_source_rgba(*col,.9); c.set_line_width(9); c.stroke(); c.set_dash([])
+    line(c,W/2,300,W/2,640,INK,.25,2,eo(t/.6))
+def turcia(c,t,d,T):
+    a=eo(t/.35); u=eo(t/d); P=cam((-25,34),16.6+.6*u); harta(c,P,"larg",{"CUB":ORG,"TUR":(.45,.70,.92)},a); p0=P(*HAV); p1=P(32.8,39.9); e=arc(c,p0,p1,eo(pr(t,.2,1.3)),190,INK,6); jet(c,e[0],e[1],1.2,.25*(1 if t>1.2 else -1),INK,1) if t<1.5 else None; text(c,"CUBA",p0[0]+10,p0[1]+90,70,ORG,a,B,"c",3); text(c,"TURCIA",p1[0],p1[1]+110,90,(.45,.70,.92),eo(pr(t,1.2,.35)),B,"c",4); text(c,"exil sau soarta lui Maduro, potrivit New York Times",W/2,H-90,48,INK,eo(pr(t,.9,.4)),MD,"c",1)
+def basme(c,t,d,T): q=at(T,"d4","Basme",2.4); text(c,"Carlos Fernández de Cossío" if 0 else "Ministru adjunct de externe, Havana",W/2,350,54,GREY,eo(t/.3),MD,"c",1); text(c,"„BASME”",W/2,640,330,ORG,eo(pr(t,q-.08,.25)),B,"c",6)
+def putine(c,t,d,T):
+    q=at(T,"d8","puține",2.6); a=eo(t/.3); k=eo(pr(t,q-.1,.7))
+    for i in range(60): x=330+(i%12)*114; y=300+(i//12)*108; drona(c,x,y,1.15,ORG if i in(17,30,43) else INK,a*(1 if i in(17,30,43) else 1-.90*k))
+    text(c,"PUȚINE",W/2,930,130,ORG,eo(pr(t,q-.05,.3)),B,"c",6); text(c,"oficiali americani, citați de Wall Street Journal",W/2,995,42,INK,eo(pr(t,q+.2,.3)),MD,"c")
+def trei(c,t,d,T): text(c,"3",W/2,680,560,ORG,eo(t/.25),B,"c"); text(c,"ZILE",W/2,810,110,INK,eo(pr(t,.15,.3)),SB,"c",12)
+def cisterne(c,t,d,T):
+    u=eo(t/d); a=eo(t/.35); P=cam((-83.2,27.4),108+6*u); harta(c,P,"larg",{"USA":(.36,.52,.68)},a); q=at(T,"e1","22",2.4); r=random.Random(4); Q=[TPA,JAX]
+    for k in range(22):
+        g=r.uniform(-1.9,-1.1); D_=Q[k%2]; x1,y1=P(*D_); sx,sy=x1-900*math.cos(.55+r.uniform(-.35,.35)),y1-620*math.sin(.6+r.uniform(-.4,.3)); v=eo(pr(t,.2+k*.13,1.5)); x,y=sx+(x1-sx)*v,sy+(y1-sy)*v; cist(c,x,y,.66,INK,cl(v*4)*(1 if v<.99 else .0),) if 0 else None
+        if 0<v<.985: c.save(); c.translate(x,y); c.rotate(math.atan2(y1-sy,x1-sx)); cist(c,0,0,.72,INK,cl(v*5)); c.restore()
+    lbl(c,P,*TPA,"MacDill",t-.3,z=50,al="l"); lbl(c,P,*JAX,"Cecil",t-.5,z=50,al="l"); text(c,"22",330,640,420,ORG,eo(pr(t,q-.1,.3)),B,"c"); text(c,"DE AVIOANE-CISTERNĂ",330,730,50,INK,eo(pr(t,q+.1,.3)),SB,"c",1); text(c,"într-o singură zi (AFP)",330,785,40,GREY,eo(pr(t,q+.25,.3)),MD,"c"); schema(c,a)
+def ordin(c,t,d,T): a=eo(t/.25); q=at(T,"e4","Ordinul",1.8); q=min(q,1.9); text(c,"01:25",W/2,600,430,INK,a,B,"c",4); text(c,"ORDINUL",W/2,760,130,RED,eo(pr(t,q-.05,.25)),B,"c",16)
+def distanta(c,t,d,T):
+    a=eo(t/.35); u=eo(t/d); P=cam((-82.2,23.75),300+16*u); harta(c,P,"apr",{"CUB":(.95,.62,.30),"USA":(.36,.52,.68)},a); x,y=P(*HAV); r=abs(P(HAV[0],HAV[1]+.2)[1]-y); c.set_dash([16,12]); circ(c,x,y,r*1.9,RED,.0,4); c.set_dash([])
+    c.save(); c.set_dash([18,14]); c.new_path(); [c.line_to(*P(l,23.36+.05*math.sin((l+83)*2)+(.0 if l<-81.5 else (l+81.5)*.02))) for l in [-84.4+.1*i for i in range(50)]]; c.set_source_rgba(*RED,.9*a); c.set_line_width(4); c.stroke(); c.restore(); text(c,"spațiul aerian cubanez",P(-80.95,23.30)[0],P(-80.95,23.30)[1]+34,40,RED,a,MD)
+    for k in range(4): X,Y=P(-82.9+k*.42,24.35-.10*(k%2)); X+=60*t; jet(c,X,Y,1.35,.0,INK,a); v=eo(pr(t,.5+k*.12,1.3)); bx,by=X+(x+(k-1.5)*16-X)*v,Y+(y-Y)*v; (bomb(c,bx,by,.34,math.atan2(y-Y,x-X),cl(v*4),ORG,1-.9*eo(pr(v,.9,.1))) if v>0 else None)
+    pin(c,x,y,t,RED,11); text(c,"HAVANA",x-30,y+62,56,INK,a,B,"r",2); schema(c,a)
+def bomba(c,t,d,T):
+    q=at(T,"e6","120",1.9); w=at(T,"e6","aripile",4.); a=eo(t/.35); bomb(c,W/2-60,430+8*math.sin(t*1.6),6.2,-.05,eo(pr(t,max(1.6,min(d-1.1,w-.7)),.7)),INK,a); text(c,"~120 kg",W/2,850,210,ORG,eo(pr(t,q-.1,.3)),B,"c"); text(c,"GBU-39, bombă planoare",W/2,925,52,INK,eo(pr(t,q+.2,.3)),MD,"c",1)
+def impact(c,t,d,T):
+    a=eo(t/.25); P=cam((-82.30,23.20),1050+120*t/d); harta(c,P,"apr",{"CUB":(.95,.62,.30)},a,2.6); x,y=P(-82.339,23.137); q=at(T,"e7","Impactul.",1.8); q=min(q,2.1)
+    if t>q-.05:
+        k=t-q+.05; c.set_source_rgba(1,.95,.85,.55*max(0,1-k/.35)); c.paint()
+        for i in range(4): v=k*.8-i*.25; (circ(c,x,y,20+360*v,RED,max(0,.8-v),7) if 0<v<1 else None)
+        circ(c,x,y,20,RED,1)
+    text(c,"01:57",150,360,300,INK,a,B); text(c,"IMPACTUL",156,480,120,RED,eo(pr(t,q-.05,.2)),B,tr=8); text(c,"portul Havanei",x+46,y+16,54,INK,a,SB); schema(c,a)
+def m20(c,t,d,T):
+    a=eo(t/.35); q=at(T,"e10","20",1.6); y=700; rect(c,250,y-230,420,230,(.55,.36,.30),.9*a); rect(c,250,y-230,420,230,INK,.8*a,3); c.new_path(); c.move_to(220,y-230); c.line_to(460,y-320); c.line_to(700,y-230); c.close_path(); c.set_source_rgba(.42,.28,.24,a); c.fill(); text(c,"depozit",460,y-90,56,INK,a,SB,"c")
+    x=1290; rect(c,x,y-200,330,200,(.30,.44,.48),.95*a); rect(c,x,y-200,330,200,INK,.8*a,3); rect(c,x+40,y-140,70,60,(1,.82,.5),.9*a); rect(c,x+220,y-140,70,60,(1,.82,.5),.9*a); rect(c,x+135,y-110,62,110,(.16,.22,.24),a); text(c,"casa lui",x+165,y+70,50,INK,a,MD,"c"); line(c,150,y,1770,y,INK,.7*a,4)
+    p=eo(pr(t,.5,.8)); line(c,670,y-420+300,670+(x-670)*p,y-120,ORG,1,5); text(c,"~20 m",(670+x)/2,y-150,130,ORG,eo(pr(t,q-.1,.3)),B,"c")
+def lipsa(c,t,d,T):
+    R=[("ASAMBLATE?",at(T,"f4","neasamblate,",1.8)),("EXPLOZIBILI?",at(T,"f4","explozibili,",3.2)),("MOTOARE MONTATE?",at(T,"f4","motoare",4.2))]
+    text(c,"CE SPUN ANALIȘTII DESPRE FOTOGRAFII",W/2,250,52,GREY,eo(t/.3),SB,"c",3)
+    for i,(s,q) in enumerate(R):
+        q=min(q,d-.6); y=430+i*180; p=eo(pr(t,.15+i*.15,.3)); text(c,s,560,y,110,INK,p,B,tr=2); z=eo(pr(t,q,.25)); [line(c,420-36,y-36-36*k,420+36,y-36+36*k,RED,z,13,z) for k in(-1,1)]
+def raza(c,t,d,T):
+    a=eo(t/.35); u=eo(t/d); P=cam((-80.6,24.6),165+8*u); harta(c,P,"apr",{"CUB":(.95,.62,.30),"USA":(.36,.52,.68)},a); x,y=P(*HAV); k=P(HAV[0],HAV[1]+1)[1]; deg=y-k; p=eo(pr(t,.4,1.2)); gr=cairo.RadialGradient(x,y,0,x,y,deg*2.5*p+1); [gr.add_color_stop_rgba(q,*ORG,v*p) for q,v in((0,.55),(.35,.34),(.7,.10),(1,0))]; c.set_source(gr); c.new_path(); c.arc(x,y,deg*2.5*p+1,0,7); c.fill(); pin(c,x,y,t,RED,11); lbl(c,P,*MIA,"Miami",t-.4,z=50); lbl(c,P,*KW,"Key West",t-.6,z=44); text(c,"RAZĂ SCURTĂ SAU MEDIE",110,250,84,ORG,p,B,tr=2); text(c,"experți citați de New York Times",112,308,42,INK,p,MD); schema(c,a)
+def aproape(c,t,d,T):
+    a=eo(t/.35); u=eo(t/d); P=cam((-78.9,22.4),125+6*u); harta(c,P,"apr",{"CUB":(.95,.62,.30),"USA":(.36,.52,.68)},a); q=at(T,"f6","Vasele",2.4); lbl(c,P,*GT,"GUANTÁNAMO",t-q,"bază americană, chiar pe insulă",col=(.55,.78,1.),z=62,al="r",dy=74,dx=-60); lbl(c,P,*KW,"KEY WEST",t-q-.5,"bază navală",col=(.55,.78,1.),z=52)
+    for i,(lo,la) in enumerate(((-84.6,23.9),(-79.2,24.0),(-74.3,21.6))): p=eo(pr(t,q+.3+i*.2,.3)); X,Y=P(lo,la); c.new_path(); c.move_to(X-34,Y); c.line_to(X+40,Y); c.line_to(X+26,Y+15); c.line_to(X-24,Y+15); c.close_path(); c.set_source_rgba(.55,.78,1.,p); c.fill(); rect(c,X-12,Y-16,24,16,(.55,.78,1.),p)
+    schema(c,a)
+def _ex(c,t,n,s,u,col=ORG):
+    text(c,str(n),430,700,620,col,eo(t/.3)*.95,B,"c"); text(c,s,760,520,138 if len(s)<18 else 116,INK,eo(pr(t,.15,.35)),B,tr=2); line(c,764,562,764+640,562,col,1,6,eo(pr(t,.25,.5))); text(c,u,762,640,58,GREY,eo(pr(t,.35,.35)),MD)
+def ex1(c,t,d,T): _ex(c,t,1,"PROGRAMUL DE ARME","explicația oficială a Washingtonului",(.45,.70,.92))
+def ex2(c,t,d,T): _ex(c,t,2,"PRESIUNEA","petrol, exil, apoi bombe")
+def ex3(c,t,d,T): _ex(c,t,3,"SCHIMBAREA REGIMULUI","ce scrie Trump chiar în ziua atacului",RED)
+def ex4(c,t,d,T): _ex(c,t,4,"POLITICA DE ACASĂ","acuzația adversarilor lui, nu o dovadă",(.75,.75,.78))
+def cercuri(c,t,d,T):
+    for i,(x,y,col,s) in enumerate(((760,430,(.45,.70,.92),"arme"),(1160,430,ORG,"presiune"),(960,740,RED,"regim"))):
+        p=eo(pr(t,.1+i*.35,.5)); c.new_path(); c.arc(x,y,285*p,0,7); c.set_source_rgba(*col,.26); c.fill_preserve(); c.set_source_rgba(*col,.95*p); c.set_line_width(5); c.stroke(); text(c,s,[600,1320,960][i],[380,380,930][i],70,INK,p,SB,"c",1)
+    text(c,"toate trei?",960,560,84,INK,eo(pr(t,1.7,.4)),B,"c",2)
 def end2(c,t,d,T):
     a=eo(t/.4)*(1-eo(pr(t,d-.9,.9))); text(c,"RECONSTITUIT",W/2,190,96,INK,a,B,"c",9); line(c,W/2-240,220,W/2+240,220,ORG,a,4)
     rect(c,250,360,800,450,(0,0,0),.45*a); rect(c,250,360,800,450,INK,.55*a,3); text(c,"URMĂTORUL DOSAR",650,860,46,INK,a,SB,"c",3)
     circ(c,1430,585,172,(0,0,0),.45*a); circ(c,1430,585,172,ORG,a,5); text(c,"ABONEAZĂ-TE",1430,860,46,ORG,a,SB,"c",3)
-BG=dict(zece="a5_gend",harta1="",racheta="b3_rocket",doi="b6_patrol",harta2="",opriri="d6_field",opriri2="d6_field",litri="d10_cans",ipoteza="d8_jump",n64="e8_crates",mm122="e1a_truck",n80="e7_fax",sud="",nord="",n19="g4_sack",harta3="",doua="g3_empty",varste="h5_feet",kile="h12_scale",kile2="h12_scale",peste100="",neaflat="k4_archive",n1="k8_water",end2="d6_field")
-# ================== suprapuneri pe cadrele realiste
+BG=dict(ceas="a_order",harta_port="",cifre="e_fighters",inapoi="c_strait",venezuela="",petrol="",satelit="@lumini",satelit2="b_dark",d300="c_file",km150="",cuvinte="c_strait",doua="d_hearing",turcia="",basme="a_phone",putine="f_boats",trei="d_xmas",cisterne="",ordin="a_order",distanta="",bomba="e_bomb",impact="",m20="e_crack",lipsa="f_lens",raza="",aproape="",ex1="g_ware",ex2="b_valve",ex3="amb_n",ex4="d_podium",cercuri="g_files",end2="c_strait")
+# ================== suprapuneri
 def over(c,s,t,d,T):
     o=s["o"]
-    if "title" not in o:
-        lab="DIALOG RECONSTITUIT" if o.get("dlg") else "IPOTEZĂ NECONFIRMATĂ" if o.get("hyp") else "RECONSTITUIRE, DUPĂ ACUZAȚIE" if o.get("hyp2") else "RECONSTITUIRE"; a=.80*eo(pr(t,.1,.4)); w=tw(c,lab,MONO,22,2); rect(c,64,54,w+52,42,(0,0,0),.38*a); circ(c,84,75,5,ORG,a); text(c,lab,100,83,22,INK,a,MONO,tr=2,sh=False)
-    a0=o.get("at",.25)
-    if "date" in o or "sub" in o:
-        p=eo(pr(t,a0,.45)); q=1-eo(pr(t,a0+3.2,.5)); shade(c,.55*p*q,"b"); two="date" in o and "sub" in o; line(c,96,H-(190 if two else 140),96,H-86,ORG,p*q,6,p); text(c,o.get("date",o.get("sub","")),124,H-(134 if two else 92),76 if "date" in o else 64,INK,p*q,B if "date" in o else SB,tr=2)
-        if two: text(c,o["sub"],126,H-88,42,INK,.9*p*q,MD)
+    if "cr" in o and o["cr"]:
+        a=.9*eo(pr(t,.1,.4)); g=cairo.LinearGradient(0,H-150,0,H); g.add_color_stop_rgba(0,0,0,0,0); g.add_color_stop_rgba(1,0,0,0,.6*a); c.set_source(g); c.paint(); text(c,"Foto: "+o["cr"],W-64,H-44,27,INK,a,MD,"r")
+    elif "title" not in o:
+        lab="RECONSTITUIRE"; a=.80*eo(pr(t,.1,.4)); w=tw(c,lab,MONO,22,2); rect(c,64,54,w+52,42,(0,0,0),.38*a); circ(c,84,75,5,ORG,a); text(c,lab,100,83,22,INK,a,MONO,tr=2,sh=False)
+    if "nume" in o: p=eo(pr(t,.3,.4)); line(c,1010,470,1010,640,ORG,p,7,p); text(c,o["nume"],1050,560,110,INK,p,B); text(c,o["rol"],1052,626,56,GREY,p,MD)
+    if "date" in o:
+        p=eo(pr(t,.25,.45)); q=1-eo(pr(t,3.4,.5)); shade(c,.55*p*q,"b"); line(c,96,H-150,96,H-92,ORG,p*q,6,p); text(c,o["date"],124,H-98,76,INK,p*q,B,tr=2)
     if "title" in o:
-        a=eo(pr(t,.5,1.0))*(1-eo(pr(t,d-.55,.5))); rect(c,0,0,W,H,(0,0,0),.26*a); text(c,"JAFUL DIN VAGONUL 13",W/2,H/2-20,190,INK,a,B,"c",8); line(c,W/2-520,H/2+26,W/2+520,H/2+26,ORG,a,5,eo(pr(t,.9,.8))); text(c,"Zărnești – Giurgiu, iulie 2011",W/2,H/2+104,66,INK,a*eo(pr(t,1.2,.6)),MD,"c",3)
+        a=eo(pr(t,.5,1.0))*(1-eo(pr(t,d-.55,.5))); rect(c,0,0,W,H,(0,0,0),.30*a); text(c,"DE CE CUBA?",W/2,H/2+10,270,INK,a,B,"c",12); line(c,W/2-460,H/2+60,W/2+460,H/2+60,ORG,a,5,eo(pr(t,.9,.8))); text(c,"de ce tocmai acum",W/2,H/2+140,72,INK,a*eo(pr(t,1.2,.6)),MD,"c",3)
