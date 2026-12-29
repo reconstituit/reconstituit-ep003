@@ -1,6 +1,6 @@
 """python scripts/cauta.py : caută pe Wikimedia Commons, scrie out/lista.json și miniaturi"""
 import json,urllib.request,urllib.parse,os,time,re
-Q=['Bay of Pigs Playa Giron 1961', 'Playa Girón museum aircraft', 'Brigade 2506 1961 Cuba', 'B-26 Invader 1961 Cuba', 'United States Capitol west front winter', 'United States Capitol dome night', 'House of Representatives chamber opening day Congress', 'Casablanca Havana harbour shipyard']
+Q=['Fidel Castro Ceausescu Bucharest 1972','Ceausescu Havana 1973 Castro','Fidel Castro 1959 Havana entry January','Fidel Castro 1959 Washington press','Barack Obama Havana 2016 Raul Castro','John F. Kennedy address Cuba October 22 1962','Gheorghe Gheorghiu-Dej 1962','Dean Rusk 1963','Romanian Revolution 1989 flag hole','Hugo Chavez Fidel Castro','Balseros 1994 raft Coast Guard','Granma yacht Havana museum','Moa Cuba nickel','United Nations Security Council chamber']
 os.makedirs("out/mini",exist_ok=True); L=[]
 def get(u):
     for a in range(7):
