@@ -53,7 +53,7 @@ S={
 "e5":[(0,"v","e_fighters",{}),(3.0,"g","distanta",{})],
 "e6":[(0,"g","bomba",{}),(3.6,"a","gbu_f22",{"m":"in","cr":"US Air Force, test cu un avion F-22, imagine de arhivă"})],
 "e7":[(0,"g","impact",{})],
-"e8":[(0,"v","e_window",{})],
+"e8":[(0,"i","e_window",{"m":"in"})],
 "e9":[(0,"v","e_door",{}),(4.2,"i","e_shard",{"m":"in","dust":1})],
 "e10":[(0,"g","m20",{}),(2.8,"i","e_crack",{"m":"in","dust":1})],
 "e11":[(0,"a","f35_a",{"m":"right","cr":"US Air Force, imagine de arhivă"})],
