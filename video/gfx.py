@@ -196,7 +196,61 @@ def end2(c,t,d,T):
     a=eo(t/.4)*(1-eo(pr(t,d-.9,.9))); text(c,"RECONSTITUIT",W/2,190,96,INK,a,B,"c",9); line(c,W/2-240,220,W/2+240,220,ORG,a,4)
     rect(c,250,360,800,450,(0,0,0),.45*a); rect(c,250,360,800,450,INK,.55*a,3); text(c,"URMĂTORUL DOSAR",650,860,46,INK,a,SB,"c",3)
     circ(c,1430,585,172,(0,0,0),.45*a); circ(c,1430,585,172,ORG,a,5); text(c,"ABONEAZĂ-TE",1430,860,46,ORG,a,SB,"c",3)
-BG=dict(ceas="a_order",harta_port="",cifre="e_fighters",inapoi="c_strait",venezuela="",petrol="",satelit="@lumini",satelit2="b_dark",d300="c_file",km150="",cuvinte="c_strait",doua="d_hearing",turcia="",basme="a_phone",putine="f_boats",trei="d_xmas",cisterne="",ordin="a_order",distanta="",bomba="f35_a",impact="",m20="e_crack",lipsa="f_lens",raza="",aproape="",ex1="g_ware",ex2="b_valve",ex3="amb_n",ex4="d_podium",cercuri="g_files",end2="c_strait")
+# ---- etichete peste scenele 3D (pozițiile vin din Blender: m3d/<plan>.json)
+_J={}
+def loc3(p,t):
+    if p not in _J: _J[p]=json.load(open(os.environ.get("ASSETS","r")+f"/m3d/{p}.json"))
+    J=_J[p]; x=max(1,min(len(J),1+t*30)); i=int(x); f=x-i; A=J[str(i)]; Z=J[str(min(len(J),i+1))]
+    return lambda k:((A[k][0]*(1-f)+Z[k][0]*f)*W,(1-(A[k][1]*(1-f)+Z[k][1]*f))*H)
+def sursa3(c,a): text(c,"relief: ETOPO1, SRTM · lumini: NASA Black Marble, 2016",W-64,H-40,24,GREY,.85*a,MONO,"r")
+def et(c,x,y,s,t,z=60,col=INK,dx=0,dy=-90,tr=3,al="c",sub=None):
+    """etichetă cu fir vertical până la punctul de pe hartă"""
+    p=eo(t*2.6)
+    if p<=0: return
+    line(c,x,y,x+dx,y+dy,col,.75*p,3,p); circ(c,x,y,8,col,p); text(c,s,x+dx,y+dy-18,z,col,p,B,al,tr); (text(c,sub,x+dx,y+dy-22-z,z*.52,ORG,p,SB,al,1) if sub else None)
+def m_port(c,t,d,T):
+    L=loc3("m_port",t); q=at(T,"a2","portul",2.9); a=eo(t/.35); x,y=L("fla"); k=1-eo(pr(t,1.5,.5)); text(c,"FLORIDA",x,y,74,INK,a*k,B,"c",6); x,y=L("hav"); et(c,x,y,"HAVANA",t-1.7,92,dy=-150); text(c,"32 de minute mai târziu",96,150,60,ORG,a,SB,tr=1); text(c,"01:57",W-96,190,170,RED,eo(pr(t,q-.1,.3)),B,"r"); sursa3(c,a)
+def m_150(c,t,d,T):
+    L=loc3("m_150",t); a=eo(t/.35); q=at(T,"c4","150",3.2); x,y=L("mid150"); text(c,"~150 km",x,y-46,150,ORG,eo(pr(t,q-.15,.3)),B,"c",2); x,y=L("a150"); et(c,x,y,"CUBA",t-.3,82,dx=-30,dy=-190); x,y=L("b150"); et(c,x,y,"FLORIDA",t-1.6,82,dx=30,dy=-170,sub="Key West"); sursa3(c,a)
+def m_zbor(c,t,d,T):
+    L=loc3("m_zbor",t); a=eo(t/.35); x,y=L("hav"); et(c,x,y,"HAVANA",t-.25,64,dy=-150); x,y=L("air"); x=min(x,W-330); text(c,"SPAȚIUL AERIAN CUBANEZ",120,660,46,(1.,.45,.38),eo(pr(t,.35,.4)),SB,tr=2); sursa3(c,a)
+def m_impact(c,t,d,T):
+    a=eo(t/.25); q=min(at(T,"e7","Impactul.",1.8),2.1); L=loc3("m_impact",t)
+    if t>q-.05: c.set_source_rgba(1,.93,.82,.42*max(0,1-(t-q+.05)/.35)); c.paint()
+    text(c,"01:57",110,250,260,INK,a,B); text(c,"IMPACTUL",116,366,116,RED,eo(pr(t,q-.05,.2)),B,tr=8); x,y=L("hav"); et(c,x,y,"portul Havanei",t-.3,56,dx=230,dy=-250,tr=1); sursa3(c,a)
+def m_golful(c,t,d,T):
+    L=loc3("m_golful",t); a=eo(t/.35); x,y=L("pig"); et(c,x,y,"GOLFUL PORCILOR",t-max(.3,at(T,"c4b","Golful",3.2)-.4),92,dy=-230,sub="aprilie 1961"); x,y=L("hav"); et(c,x,y,"Havana",t-.5,50,dy=-90,tr=1); sursa3(c,a)
+def m_final(c,t,d,T): sursa3(c,eo(t/.35))
+def m_bomba(c,t,d,T):
+    q=at(T,"e6","120",1.9); text(c,"~120 kg",110,900,200,ORG,eo(pr(t,q-.1,.3)),B); text(c,"GBU-39, bombă planoare · model schematic",116,970,48,INK,eo(pr(t,q+.2,.3)),MD,tr=1)
+def iminent(c,t,d,T):
+    text(c,"Cuba nu pregătea",W/2,440,130,INK,eo(pr(t,.05,.35)),B,"c",2); text(c,"UN ATAC IMINENT",W/2,620,210,ORG,eo(pr(t,.45,.35)),B,"c",4); text(c,"oficiali americani, în fața liderilor din Congres, potrivit ABC News, 28 dec. 2026",W/2,740,42,GREY,eo(pr(t,.8,.4)),MD,"c",1)
+def calendar(c,t,d,T):
+    a=eo(t/.3)
+    for m,(nm,x0,zile,start) in enumerate((("DECEMBRIE 2026",210,31,1),("IANUARIE 2027",1050,31,4))):
+        text(c,nm,x0,215,70,INK,a,B,tr=3); [text(c,z,x0+40+i*98,285,34,GREY,a,SB,"c") for i,z in enumerate("LMMJVSD")]
+        for z in range(1,zile+1):
+            k=start+z-1; x=x0+40+(k%7)*98; y=370+(k//7)*104; al=eo(cl((t-.15-.012*(z+m*31))*4)); r=(m==0 and z==28); g=(m==1 and z==3); q=t-(1.2 if r else 1.9)
+            if r or g: circ(c,x,y-15,45,RED if r else ORG,eo(q*3) if q>0 else 0)
+            text(c,str(z),x,y,50,INK,al*(1 if r or g else .62),B if r or g else MD,"c",sh=False)
+def camere(c,t,d,T):
+    """120 th Congress: Senat 56–44; Camera, majoritate democrată"""
+    a=eo(t/.3); text(c,"DIN 3 IANUARIE",W/2,210,64,ORG,a,SB,"c",3)
+    for i,(nm,n,tot,lab) in enumerate((("SENAT",56,100,"56 din 100"),("CAMERA REPREZENTANȚILOR",260,435,"260 din 435"))):
+        cx=520+i*880; cy=720; R0=[330-26*j for j in range(5)] if i==0 else [360-21*j for j in range(9)]; tt=sum(R0); P=[]
+        for r in R0:
+            m=round(tot*r/tt); P+=[(math.pi*(k+.5)/m,r) for k in range(m)]
+        P=sorted(P)[:tot]; pz=eo(pr(t,.2,1.1))
+        for k,(g,r) in enumerate(P): circ(c,cx-r*math.cos(g),cy-r*math.sin(g),9 if i==0 else 6.5,BLU if k<n else (.80,.36,.32),a if k<len(P)*pz else .12*a)
+        text(c,nm,cx,820,56,INK,a,B,"c",2); text(c,lab+" democrați",cx,884,46,BLU,eo(pr(t,.9,.3)),SB,"c",1)
+def coincid(c,t,d,T): q=at(T,"h7","coincidență.",2.6); text(c,"DOVADĂ?",W/2,470,190,INK,eo(pr(t,.15,.3))*(1-.65*eo(pr(t,1.2,.3))),B,"c",5); line(c,W/2-360,410,W/2+360,410,RED,1,12,eo(pr(t,1.1,.3))); text(c,"COINCIDENȚĂ?",W/2,730,230,ORG,eo(pr(t,q-.1,.3)),B,"c",5)
+def ruine(c,t,d,T):
+    q=at(T,"h9","ce",3.9); a=eo(t/.3); text(c,"4 DEPOZITE",W/2,215,130,INK,a,B,"c",5)
+    for i in range(4):
+        x=250+i*370; p=eo(pr(t,.15+.12*i,.35)); g=eo(pr(t,1.2+.15*i,.4)); c.set_dash([18,14] if g>.5 else []); rect(c,x,380,310,330,RED if g>.5 else INK,.95*p,5); c.set_dash([]); [line(c,x+m,380,x+m,710,INK,.25*p*(1-g),2) for m in(77,155,232)]
+        text(c,"?",x+155,625,230,ORG,eo(pr(t,q-.1+.1*i,.3)),B,"c")
+    text(c,"nicio verificare independentă",W/2,860,64,GREY,eo(pr(t,2.6,.4)),MD,"c",2)
+BG=dict(ceas="a_order",harta_port="",cifre="e_fighters",inapoi="c_strait",venezuela="",petrol="",satelit="@lumini",satelit2="b_dark",d300="c_file",km150="",cuvinte="c_strait",doua="d_hearing",turcia="",basme="a_phone",putine="f_boats",trei="d_xmas",cisterne="",ordin="a_order",distanta="",bomba="f35_a",impact="",m20="e_crack",lipsa="f_lens",raza="",aproape="",iminent="x_senate",calendar="y_clock",camere="",coincid="x_secret",ruine="",ex1="g_ware",ex2="b_valve",ex3="amb_n",ex4="d_podium",cercuri="g_files",end2="c_strait")
 # ---- graficele pentru replicile în plus și cap. 8
 def golful(c,t,d,T):
     u=eo(t/d); a=eo(t/.35); P=cam((-81.6,22.9-.35*u),205+40*u); harta(c,P,"apr",{"CUB":(.95,.62,.30),"USA":(.36,.52,.68)},a); x,y=P(-81.19,22.07); k=eo(pr(t,.6,.4))
