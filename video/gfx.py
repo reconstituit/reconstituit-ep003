@@ -196,7 +196,7 @@ def end2(c,t,d,T):
     a=eo(t/.4)*(1-eo(pr(t,d-.9,.9))); text(c,"RECONSTITUIT",W/2,190,96,INK,a,B,"c",9); line(c,W/2-240,220,W/2+240,220,ORG,a,4)
     rect(c,250,360,800,450,(0,0,0),.45*a); rect(c,250,360,800,450,INK,.55*a,3); text(c,"URMĂTORUL DOSAR",650,860,46,INK,a,SB,"c",3)
     circ(c,1430,585,172,(0,0,0),.45*a); circ(c,1430,585,172,ORG,a,5); text(c,"ABONEAZĂ-TE",1430,860,46,ORG,a,SB,"c",3)
-BG=dict(ceas="a_order",harta_port="",cifre="e_fighters",inapoi="c_strait",venezuela="",petrol="",satelit="@lumini",satelit2="b_dark",d300="c_file",km150="",cuvinte="c_strait",doua="d_hearing",turcia="",basme="a_phone",putine="f_boats",trei="d_xmas",cisterne="",ordin="a_order",distanta="",bomba="e_bomb",impact="",m20="e_crack",lipsa="f_lens",raza="",aproape="",ex1="g_ware",ex2="b_valve",ex3="amb_n",ex4="d_podium",cercuri="g_files",end2="c_strait")
+BG=dict(ceas="a_order",harta_port="",cifre="e_fighters",inapoi="c_strait",venezuela="",petrol="",satelit="@lumini",satelit2="b_dark",d300="c_file",km150="",cuvinte="c_strait",doua="d_hearing",turcia="",basme="a_phone",putine="f_boats",trei="d_xmas",cisterne="",ordin="a_order",distanta="",bomba="f35_a",impact="",m20="e_crack",lipsa="f_lens",raza="",aproape="",ex1="g_ware",ex2="b_valve",ex3="amb_n",ex4="d_podium",cercuri="g_files",end2="c_strait")
 # ================== suprapuneri
 def over(c,s,t,d,T):
     o=s["o"]
