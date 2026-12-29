@@ -171,5 +171,7 @@ def main():
         if not AZI: u=ss(t/6); p=mix((-235,-330,150),(-120,-352,176),u); to=mix((10,20,8),(25,30,22),u); c.lens=26
         else: u=t/5.5; p=mix((262,-150,27),(236,-139,33),u); to=mix((-70,-2,47),(-70,-6,49),u); c.lens=25
         sc.world.node_tree.nodes["NM"].inputs["Location"].default_value=(t*(.22 if not AZI else .02),0,0)
-        co.location=p; co.rotation_euler=(V(to)-V(p)).to_track_quat("-Z","Y").to_euler(); r.filepath=f"{out}/{PLAN}_{f:04d}.jpg"; bpy.ops.render.render(write_still=True)
+        co.location=p; d=V(to)-V(p)
+        if not AZI: h=V((d.x,d.y,0)); c.shift_y=(d.z/h.length)*c.lens/c.sensor_width; d=h          # camera la orizontală + shift: coșurile rămân drepte
+        co.rotation_euler=d.to_track_quat("-Z","Y").to_euler(); r.filepath=f"{out}/{PLAN}_{f:04d}.jpg"; bpy.ops.render.render(write_still=True)
 if __name__=="__main__": main()
