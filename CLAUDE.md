@@ -10,7 +10,9 @@ Regulile canalului: `reconstituit-core/CLAUDE.md` și `docs/adr/`. Aici: harta e
 
 Fără relațiile cu România. Ambele versiuni, fără verdict politic. Fără chipuri generate de persoane reale și fără scene care imită filmări reale ale atacului: hărți, grafică, imagini oficiale verificate. Livrare 1080p.
 
-## Stadiu (29 dec, noaptea)
-- Vocea cap. 1–7 verificată prin transcriere; `video/tl.py` (114 planuri, 6:41 fără cap. 8), `video/gfx.py` (hărți Natural Earth, 27 de grafice), imagini reale în `renders:arhiva` (surse: `episodes/surse-imagini.md`), 16 imagini ChatGPT în `images/gpt`.
-- Clipurile se generează din `reconstituit-ep001/ep003/` (acolo e cheia HF) → `renders:ep003_clips`.
-- Lipsesc: lotul 2 (cerut) și lotul 3 de imagini ChatGPT (id-urile din `tl.py` care nu există), `rcastro`, `kc135`; cap. 8 după Consiliul de Securitate, plus text în capitolele existente până peste 8 minute.
+## Stadiu (29 dec, 04:15)
+- Gata: vocea cap. 1–7, `video/tl.py` (115 planuri, 6:41), grafica, `video/mix.py` (muzică, ambianțe sintetizate, −14 LUFS; efectele din ep. 002), 31 de clipuri LTX verificate, portretele oficiale Trump, Rubio, Díaz-Canel, Raúl Castro, fotografiile militare (`renders:arhiva`).
+- Clipul `f_gate` nu se folosește: poarta se deschide, iar textul spune că nimeni nu a intrat (planul e imagine fixă).
+- În lucru: lotul 4 ChatGPT (20 de imagini: d_print d_read d_podium e_ring e_window f_table f_fog f_chain g_ware g_empty g_night g_mural g_crowd g_scale g_flags + x_airport x_tourists x_hobby x_secret x_senate pentru replicile în plus).
+- Clipurile se generează din `reconstituit-ep001/ep003/` → `renders:ep003_clips`. Rămân: d_podium, e_window, g_mural, g_crowd + cele din textul nou.
+- După ONU (17:00): cap. 8 + replicile în plus (`plans/cuba-scenariu.md`), voce, ASR, timpi, grafică pentru Golful Porcilor (hartă), randare 1080p.

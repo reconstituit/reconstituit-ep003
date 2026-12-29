@@ -23,3 +23,10 @@
 | kc_noapte | KC-135 Stratotanker.jpg | Staff Sgt. Melanie Hutto, 6th Air Mobility Wing Photojournal | 2015-07-17 06:45:49 | Public domain | https://commons.wikimedia.org/wiki/File:KC-135_Stratotanker.jpg |
 | kc_aterizare | Air Force KC-135 Stratotanker lands on a runway at MacDill Air Force Base.jpg | Airman 1st Class Derrick Bole | 2023-04-26 13:01:33 | Public domain | https://commons.wikimedia.org/wiki/File:Air_Force_KC-135_Stratotanker_lands_on_a_runway_at_MacDill_Air_Force_Base.jpg |
 | keywest | Aerial view of Naval Air Station Key West - Boca Chica Field in April 2016.JPG | U.S. Navy photo by Mass Communication Specialist 3rd Class C | Taken on 14 April 2016 | Public domain | https://commons.wikimedia.org/wiki/File:Aerial_view_of_Naval_Air_Station_Key_West_-_Boca_Chica_Field_in_April_2016.JPG |
+
+| trump | Portret oficial, Daniel Torok, Casa Albă, 2025, domeniu public (Commons) |
+| rubio | Portret oficial, Departamentul de Stat, 2025, domeniu public (Commons) |
+| rcastro | President Obama Meets with President Castro.png, Casa Albă, 11 apr. 2015, domeniu public (Commons), decupat |
+| casa_alba | North Façade White House.JPG, Nishkid64, 2007, domeniu public (Commons) |
+| kc_noapte, kc_aterizare, gbu_f22 | US Air Force, domeniu public (Commons) |
+| keywest | Marina SUA, 2016, domeniu public (Commons) |
