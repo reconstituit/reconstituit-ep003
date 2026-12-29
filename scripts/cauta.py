@@ -1,6 +1,6 @@
 """python scripts/cauta.py : caută pe Wikimedia Commons, scrie out/lista.json și miniaturi"""
 import json,urllib.request,urllib.parse,os,time,re
-Q=['Raul Castro president Cuba', 'Security Council chamber UN', 'Havana harbor aerial', 'Guterres 2026', 'Nicolas Maduro president portrait', 'UN Security Council meeting']
+Q=['Raúl Castro 2015', 'White House north facade 2025', 'Bay of Pigs invasion 1961', 'United Nations Security Council chamber']
 os.makedirs("out/mini",exist_ok=True); L=[]
 def get(u):
     for a in range(7):
