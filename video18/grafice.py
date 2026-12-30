@@ -17,7 +17,7 @@ def harta_noapte(c,t,d,T):
     for i in range(4): a=(-84.6+.18*i,27.2-.12*i); b=(-82.75+.14*i,23.75+.05*i); q=(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u); x,y=P(*q); x0,y0=P(*a); line(c,x0,y0,x,y,ORG,.35,3); vechi.jet(c,x,y,.55,math.atan2(P(*b)[1]-y0,P(*b)[0]-x0),INK,1.) if True else None
     text(c,"4 AVIOANE",W/2,H-110,110,INK,eo(pr(t,.6,.3)),B,"c",6); nota(c,"traseu schematic",t,.8)
 def an61(c,t,d,T): _duo(c,t,"1961","ultimul atac direct până în 2026",420,90)
-def trei_fire(c,t,d,T): [ (text(c,s,W/2,380+i*190,150,ORG if i==2 else INK,eo(pr(t,.05+i*.35,.3)),B,"c",6)) for i,s in enumerate(("O RACHETĂ","O UZINĂ","O DATORIE CĂTRE ROMÂNIA"))]
+def trei_fire(c,t,d,T): [ (text(c,s,W/2,380+i*190,150,ORG if i==2 else INK,eo(pr(t,(.05,.3,1.25)[i],.3)),B,"c",6)) for i,s in enumerate(("O RACHETĂ","O UZINĂ","O DATORIE CĂTRE ROMÂNIA"))]
 def ani400(c,t,d,T): _duo(c,t,"400 DE ANI","sub coroana Spaniei",330,100)
 def sclavie(c,t,d,T):
     a=eo(t/.3); line(c,330,560,1590,560,INK,.5*a,6); k=eo(pr(t,.6,1.2)); line(c,330,560,330+1260*k,560,ORG,a,8)
@@ -61,8 +61,8 @@ def plute(c,t,d,T):
     text(c,"PESTE 30.000 DE OAMENI",W/2,H-110,120,ORG,eo(pr(t,.3,.3)),B,"c",4)
 def an97(c,t,d,T): text(c,"1997",W/2,600,420,ORG,eo(t/.25),B,"c",8); text(c,"trebuia să vină nichelul",W/2,730,84,INK,eo(pr(t,.4,.3)),SB,"c",2)
 def gram0(c,t,d,T): _duo(c,t,"0 GRAME","nicio urmă găsită de noi",360,90,RED)
-def datoria(c,t,d,T): v=int(1741*eo(pr(t,.2,2.2))); text(c,f"{v//1000}.{v%1000:03d}.000.000",W/2,580,250,ORG,eo(t/.25),B,"c",4); text(c,"de ruble transferabile",W/2,710,90,INK,eo(pr(t,1.4,.3)),SB,"c",2); nota(c,"datoria Cubei către România, cu dobândă",t,1.6)
-def sterge(c,t,d,T): text(c,"1.741.000.000",W/2,590,250,INK,eo(t/.2),B,"c",4); line(c,330,520,330+1260*eo(pr(t,.5,.5)),500,RED,1,22)
+def datoria(c,t,d,T): v=int(1741566698*eo(pr(t,.15,1.9))); text(c,f"{v:,}".replace(",","."),W/2,560,250,ORG,eo(t/.25),B,"c",4); text(c,"de ruble transferabile",W/2,700,90,INK,eo(pr(t,1.2,.3)),SB,"c",2); nota(c,"datoria Cubei către România la 31 octombrie 2025 · raportul Curții de Conturi, octombrie 2026",t,1.6)
+def sterge(c,t,d,T): text(c,"DATORIA",W/2,610,360,INK,eo(t/.2),B,"c",6); line(c,470,515,470+980*eo(pr(t,.45,.45)),490,RED,1,24)
 def an2013(c,t,d,T): _duo(c,t,"2013","termenul promis de Venezuela",420,90)
 def cartela(c,t,d,T): _duo(c,t,"1962","de atunci există cartela",420,90)
 def chifla(c,t,d,T):
@@ -90,3 +90,6 @@ def doua_versiuni(c,t,d,T): text(c,"„AM OPRIT UN PERICOL”",W/2,440,160,INK,e
 def m_32(c,t,d,T): text(c,"32 DE MINUTE",110,250,220,INK,eo(pr(t,.2,.3)),B,"l",4); text(c,"de la ordin la impact",116,340,72,ORG,eo(pr(t,.5,.3)),SB); sursa3(c,eo(t/.35))
 def m_golful2(c,t,d,T):
     L=loc3("m_golful",t); a=eo(t/.35); x,y=L("pig"); et(c,x,y,"GOLFUL PORCILOR",t-.3,92,dy=-230,sub="aprilie 1961"); sursa3(c,a)
+
+def nume_maine(c,t,d,T): text(c,"USS MAINE",110,H-210,190,INK,eo(pr(t,.35,.3)),B,"l",5); text(c,"după statul american Maine",116,H-120,70,ORG,eo(pr(t,.8,.3)),SB)
+def t32(c,t,d,T): text(c,"32 DE MINUTE",110,250,220,INK,eo(pr(t,.2,.3)),B,"l",4); text(c,"de la ordin la impact",116,340,72,ORG,eo(pr(t,.5,.3)),SB)
