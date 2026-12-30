@@ -33,7 +33,7 @@ def miliarde2(c,t,d,T): _duo(c,t,"~2 MILIARDE $","firme americane naționalizate
 def _inel(c,P,q,km,col,k):
     x,y=P(*q); r=abs(P(q[0],q[1]+km/111.)[1]-y)*k; circ(c,x,y,r,col,.12); circ(c,x,y,r,col,.95,5); return x,y,r
 def raza62(c,t,d,T):
-    P=_harta(c,t,d,(-80.5,30.5),36,"lume"); k=eo(pr(t,.2,1.1)); _inel(c,P,(-83.,22.7),2000,RED,k); lbl(c,P,-83.,22.7,"rampele",t-.2,z=54,al="r"); lbl(c,P,-77.04,38.9,"Washington",t-1.0,z=70,col=INK); text(c,"~2.000 km",W-420,250,130,ORG,eo(pr(t,1.0,.3)),B,"c",3); nota(c,"raza rachetelor R-12",t,1.)
+    P=_harta(c,t,d,(-80.5,30.5),36,"lume"); k=eo(pr(t,.2,1.1)); _inel(c,P,(-83.,22.7),2000,RED,k); lbl(c,P,-83.,22.7,"rampele",t-.2,z=54,al="r"); lbl(c,P,-77.04,38.9,"Washington",t-1.0,z=70,col=INK); text(c,"~2.000 km",W-110,470,130,ORG,eo(pr(t,1.0,.3)),B,"r",3); nota(c,"raza rachetelor R-12",t,1.)
 def blocada(c,t,d,T):
     P=_harta(c,t,d,(-77.5,23.4),88,"lume"); u=eo(pr(t,.2,1.6)); x0,y0=P(-75.2,20.2)
     for i in range(19): g=-1.45+i*.115; k=eo(pr(t,.15+i*.06,.4)); x,y=x0+math.cos(g)*760,y0+math.sin(g)*640; line(c,x-22,y,x+22,y,INK,k,9); line(c,x-8,y-12,x+8,y-12,INK,k,7)
@@ -42,7 +42,7 @@ def schimb(c,t,d,T): text(c,"RACHETELE PLEACĂ",W/2,440,150,INK,eo(t/.25),B,"c",
 def turcia62(c,t,d,T): P=_harta(c,t,d,(33,41),62,"eu",{"TUR":(.95,.62,.30),"USA":(.4,.5,.6)}); x,y=P(27.2,38.4); pin(c,x,y,t,RED,13); text(c,"TURCIA",*(lambda q:(q[0],q[1]+20))(P(35,39)),120,INK,eo(pr(t,.2,.3)),B,"c",8); text(c,"~30 DE ANI DE TĂCERE",W/2,H-110,110,ORG,eo(pr(t,1.0,.3)),B,"c",4)
 def blocul(c,t,d,T): P=_harta(c,t,d,(24.5,48.5),66,"eu",{"ROU":(.95,.62,.30),"RUS":(.55,.30,.28),"POL":(.45,.36,.36),"HUN":(.45,.36,.36),"BGR":(.45,.36,.36),"CZE":(.45,.36,.36),"SVK":(.45,.36,.36)}); x,y=P(25,45.8); text(c,"ROMÂNIA",x,y+20,80,INK,eo(pr(t,.2,.3)),B,"c",4)
 def mesaj1(c,t,d,T): text(c,"„N-AM ȘTIUT”",W/2,600,280,INK,eo(t/.25),B,"c",4); nota(c,"mesajul, după diplomatul american Raymond Garthoff",t)
-def mesaj2(c,t,d,T): text(c,"„NU INTRĂM ÎN RĂZBOI”",W/2,590,210,ORG,eo(t/.25),B,"c",4); nota(c,"într-un conflict pornit de sovietici, fără acordul României",t)
+def mesaj2(c,t,d,T): text(c,"„NU INTRĂM ÎN RĂZBOI”",W/2,590,178,ORG,eo(t/.25),B,"c",4); nota(c,"într-un conflict pornit de sovietici, fără acordul României",t)
 def moa(c,t,d,T): P=_harta(c,t,d,(-76.6,21.),300,"apr"); x,y=P(*MOA); pin(c,x,y,t,ORG,14); line(c,x,y,x-120,y-190,INK,.8,4); text(c,"LAS CAMARIOCAS",x-120,y-215,120,INK,eo(pr(t,.2,.3)),B,"c",4); text(c,"Moa",x+36,y+20,60,ORG,eo(pr(t,.4,.3)),SB); lbl(c,P,*GT,"Guantánamo",t-.5,z=44,al="r",r=7)
 def mil84(c,t,d,T): v=int(84*eo(pr(t,.4,1.6))); text(c,f"{v} MILIOANE",W/2,560,300,ORG,eo(t/.25),B,"c",5); text(c,"de ruble transferabile, credit din 1982",W/2,700,80,INK,eo(pr(t,1.4,.3)),SB,"c",2)
 def tur(c,t,d,T):
@@ -81,7 +81,7 @@ def medici(c,t,d,T):
     x0,y0=P(-79,22); [arc(c,(x0,y0),P(*q),eo(pr(t,.2+i*.06,.6)),60,ORG,2,.55) or circ(c,*P(*q),8,INK,eo(pr(t,.6+i*.06,.3))) for i,q in enumerate(Q)]; text(c,"24.000+ DE MEDICI · ~50 DE ȚĂRI",W/2,H-110,104,INK,eo(pr(t,.6,.3)),B,"c",3)
 def pareri(c,t,d,T): q=at(T,"c14_10","Washingtonul,",3.); text(c,"„SOLIDARITATE”",W/2,440,190,INK,eo(pr(t,.5,.3)),B,"c",4); text(c,"Havana",W/2,520,64,GREY,eo(pr(t,.2,.3)),MD,"c"); text(c,"„MUNCĂ FORȚATĂ”",W/2,730,190,ORG,eo(pr(t,1.8,.3)),B,"c",4); text(c,"Washington",W/2,810,64,GREY,eo(pr(t,1.6,.3)),MD,"c")
 def sugari(c,t,d,T): text(c,"MORTALITATEA INFANTILĂ",W/2,340,100,INK,eo(t/.3),SB,"c",5); [ (rect(c,620,430+i*170,680*v*eo(pr(t,.4+i*.3,.8)),110,col,1),text(c,s,590,512+i*170,80,INK,eo(pr(t,.3+i*.3,.3)),SB,"r")) for i,(s,v,col) in enumerate((("Cuba",.86,ORG),("SUA",1.,BLU)))]; nota(c,"cifre oficiale, începutul anilor 2000 · lungimile sunt schematice",t,.8)
-def milion(c,t,d,T): _duo(c,t,"PESTE 1.000.000","au plecat din 2021 încoace",280,100)
+def milion(c,t,d,T): _duo(c,t,"PESTE 1.000.000","au plecat din 2021 încoace",236,100)
 def rachetadrona(c,t,d,T): text(c,"1962",W/2-420,420,130,GREY,eo(t/.25),B,"c"); text(c,"RACHETE",W/2-420,620,190,INK,eo(pr(t,.1,.3)),B,"c",3); line(c,W/2,340,W/2,680,INK,.5,4); text(c,"2026",W/2+420,420,130,GREY,eo(pr(t,1.0,.3)),B,"c"); text(c,"DRONE",W/2+420,620,190,ORG,eo(pr(t,1.1,.3)),B,"c",3)
 def granma2(c,t,d,T): text(c,"„GRANMA”",W/2,620,360,ORG,eo(t/.2),B,"c",6)
 def ranit(c,t,d,T): text(c,"1 RĂNIT",W/2,600,320,INK,eo(t/.25),B,"c",5); text(c,"spune Cuba",W/2,720,84,GREY,eo(pr(t,.3,.3)),MD,"c",1)

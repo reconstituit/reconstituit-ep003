@@ -26,7 +26,7 @@ c02_13 | g:chirie
 c02_14 | c02_14; c02_14@după~in*2.6; c02_15@din~right
 c02_15 | c02_15~in*2.0
 c02_16 | c02_15~left*3.6; y_folder@și~right*0.2; y_folder+6.0~in*2.0
-c03_01 | m_150; c_strait@până~in*2.4
+c03_01 | m_150
 c03_02 | c03_02; c03_02+3.0~in*2.8; c04_02+5.4~left
 c03_03 | c03_03; c03_03@nichelul~in*2.4; g:nichel@fără
 c03_04 | c03_03~left*3.4; c04_15@sunt~right
@@ -90,7 +90,7 @@ c08_11 | c07_14~left*4.0
 c08_12 | c08_12; c08_12@vorbește~in*2.4; c08_12@și~left*4.2
 c09_01 | c09_01~in; c09_01@pe~right*2.4
 c09_02 | c09_02; c09_04@de~left
-c09_03 | c04_12~left*0.4; c09_03@primește~in
+c09_03 | h_malecon~left*0.6; c09_03@primește~in
 c09_04 | y_folder~in*0.4; c09_08@noi; c09_04@cuba#2~in*2.4
 c09_05 | m_uzina_creste*0.2; m_uzina_creste@crește*3.0; g:moa@se
 c09_06 | c09_05; c09_05@e~in*2.6
@@ -173,7 +173,7 @@ c16_19 | g:ranit; g_flags@și~in*2.6
 c17_01 | a:of_alba~in; a:of_sat@drone#2; a:of_torpila@drone#3~left
 c17_02 | g:lipsa; f_boats@nu#2
 c17_03 | x_hobby; g:raza@încărcate
-c17_04 | g:aproape; a:keywest@vasele~left
+c17_04 | a:keywest; g:aproape@vasele
 c17_05 | y_briefing; x_senate@oficialii~left; g:iminent@că
 c17_06 | h_un; c17_07@se~right
 c17_07 | c17_07; c17_07@ambasadorul#2~in*2.6; d_podium@tratează~right
