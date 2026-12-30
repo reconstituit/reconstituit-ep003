@@ -21,7 +21,7 @@ jobs:
       - run: |
           for k in 1 2 3; do timeout 150 sudo apt-get update -qq; timeout 240 sudo apt-get install -y -qq ffmpeg python3-cairo python3-opencv python3-numpy fonts-dejavu-core && break; done   # oglinda apt se mai blochează
           mkdir -p ~/.fonts; cp core/fonts/*.ttf ~/.fonts; fc-cache -f
-          SCALE=${{ inputs.scale }} /usr/bin/python3 -u core/montaj/render.py ${{ matrix.p }} 20 p_$(printf %02d ${{ matrix.p }}).mp4
+          HEVC=1 SCALE=${{ inputs.scale }} /usr/bin/python3 -u core/montaj/render.py ${{ matrix.p }} 20 p_$(printf %02d ${{ matrix.p }}).mp4
       - uses: actions/upload-artifact@v4
         with: {name: "p_${{ matrix.p }}", path: "p_*.mp4", retention-days: 2}
   join:
