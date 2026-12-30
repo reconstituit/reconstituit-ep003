@@ -4,7 +4,7 @@ import bpy,math,os,sys,random
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import maine as K, racheta3d as Q
 from mathutils import Vector as V, noise, Matrix
-D=bpy.data; NUME=os.environ.get("PLAN","m_uzina_creste"); VERT=NUME.endswith("_v"); PLAN=NUME[:-2] if VERT else NUME; AZI=PLAN=="m_uzina_ruina"; R=random.Random(1975); nod=Q.nod; ss=Q.ss; mix=Q.mix
+D=bpy.data; NUME=os.environ.get("PLAN","m_uzina_creste"); VERT=NUME.endswith("_v"); PLAN=NUME[:-2] if VERT else NUME; VARI=PLAN[-1] if PLAN[-1:].isdigit() else ""; PLAN=PLAN[:-1] if VARI else PLAN; AZI=PLAN=="m_uzina_ruina"; R=random.Random(1975); nod=Q.nod; ss=Q.ss; mix=Q.mix
 P=lambda x,y:((x-600)/1.13,(430-y)/1.13); U=math.radians(-43)   # axa rândurilor: NV–SE
 cu,su=math.cos(U),math.sin(U)
 def loc(c,u,v): return (c[0]+u*cu-v*su,c[1]+u*su+v*cu)
@@ -158,7 +158,7 @@ def main():
             s-=L
         return None
     for f in range(a,b+1):
-        sc.frame_set(f); t=(f-1)/30; G.outputs[0].default_value=1. if not AZI else -.55
+        sc.frame_set(f); t=(f-1)/30+(3.4 if VARI and not AZI else 0); G.outputs[0].default_value=1. if not AZI else -.55
         if not AZI: G.outputs[0].default_value=min(1.,.02+.62*ss(t/1.9)+.30*ss((t-1)/3))
         for o,t0,d in OB:
             k=1 if AZI else ss((t-t0)/d); o.hide_render=k<=.002; o.scale=(o.scale[0],o.scale[1],max(.002,k)*(o.scale[0] if o.name.startswith('dep') else 1))
@@ -171,8 +171,12 @@ def main():
                 o,br,s,a0,w,z,c0=q; k=ss((t-.9)/.4); br.hide_render=s.hide_render=k<.99; an=a0+w*2.2*t; br.rotation_euler=(0,0,an); rr=22+8*math.sin(t*1.3+a0); s.location=(c0[0]+rr*math.cos(an),c0[1]+rr*math.sin(an),z); s.rotation_euler=(0,0,an*1.7)
         if not AZI: u=ss(t/6); p=mix((-235,-330,150),(-120,-352,176),u); to=mix((10,20,8),(25,30,22),u); c.lens=26
         else: u=t/5.5; p=mix((262,-150,27),(236,-139,33),u); to=mix((-70,-2,47),(-70,-6,49),u); c.lens=25
+        if VARI:
+            q=(t-(3.4 if not AZI else 0))/5; CAM={("",1):0}
+            p0,p1,q0,q1,ln={"r2":((70,-430,215),(25,-415,200),(-10,10,0),(-14,14,0),31),"r3":((-360,215,30),(-332,205,31),(10,-10,38),(4,-10,40),38),"r4":((150,330,46),(128,318,44),(-40,-10,34),(-46,-14,36),40),"c2":((-95,-235,19),(-60,-232,21),(20,40,22),(28,40,24),25)}[("r" if AZI else "c")+VARI]
+            p=mix(p0,p1,ss(q)); to=mix(q0,q1,ss(q)); c.lens=ln; sc.view_settings.exposure={"2":.35,"4":-.1}.get(VARI,-.5) if AZI else sc.view_settings.exposure
         sc.world.node_tree.nodes["NM"].inputs["Location"].default_value=(t*(.22 if not AZI else .02),0,0)
         co.location=p; d=V(to)-V(p)
-        if not AZI: h=V((d.x,d.y,0)); c.shift_y=(d.z/h.length)*c.lens/c.sensor_width; d=h          # camera la orizontală + shift: coșurile rămân drepte
+        if not AZI and not VARI: h=V((d.x,d.y,0)); c.shift_y=(d.z/h.length)*c.lens/c.sensor_width; d=h          # camera la orizontală + shift: coșurile rămân drepte
         co.rotation_euler=d.to_track_quat("-Z","Y").to_euler(); r.filepath=f"{out}/{NUME}_{f:04d}.jpg"; bpy.ops.render.render(write_still=True)
 if __name__=="__main__": main()

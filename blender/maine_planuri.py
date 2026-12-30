@@ -76,13 +76,13 @@ def main():
     lampa("luna","SUN",1.15,(.62,.76,1),(-120,160,110),(0,0,0),.012); lampa("umplere","AREA",5200,(.38,.55,.95),(60,-150,70),(0,0,5),90)
     c=D.cameras.new("c"); co=D.objects.new("c",c); sc.collection.objects.link(co); sc.camera=co; c.clip_end=3000
     r=sc.render; r.engine="CYCLES"; y=sc.cycles; y.device="CPU"; y.samples=int(os.environ.get("SB_SAMPLES","44")); y.use_adaptive_sampling=True; y.adaptive_threshold=.03; y.use_denoising=True; y.denoiser="OPENIMAGEDENOISE"; y.max_bounces=5; y.volume_bounces=1; y.sample_clamp_indirect=4; r.use_persistent_data=True; r.resolution_x,r.resolution_y=W,H; r.fps=30; r.image_settings.file_format="JPEG"; r.image_settings.quality=95; sc.view_settings.view_transform="AgX"; sc.view_settings.look="AgX - Medium High Contrast"; sc.view_settings.exposure=.9
-    ex=PLAN=="m_maine_explozie"
+    ex=PLAN in("m_maine_explozie","m_maine_foc")
     if ex:
         F=foc(); P=rupe(); fl=lampa("fulger","POINT",0,(1,.70,.38),(24,-14,16),(0,0,0),9); fl.visible_glossy=False; rnd=random.Random(7); bits=[]
         for i in range(130):
             s=rnd.uniform(.12,.9); o=maine.box("bucata",-s,s,-s*rnd.uniform(.1,.6),s*.3,-.06,.09,rnd.choice(["negru","alb","lemn","otel"])); o.parent=None; an=rnd.uniform(0,6.283); v=rnd.uniform(5,24); bits.append((o,V((rnd.uniform(18,38),rnd.uniform(-7,7),6)),V((v*math.cos(an),v*math.sin(an),rnd.uniform(14,44))),V((rnd.uniform(-7,7),rnd.uniform(-7,7),rnd.uniform(-7,7)))))
     for f in range(a,b+1):
-        sc.frame_set(f); t=(f-1)/30
+        sc.frame_set(f); t=(f-1)/30+(1.9 if PLAN=="m_maine_foc" else 0)
         for i,k in enumerate((.35,.6,1.1)): w.node_tree.nodes[f"val{i}"].inputs["W"].default_value=t*k
         sc.world.node_tree.nodes["nori"].inputs["Location"].default_value=(t*.012,0,0)
         R.rotation_euler=(math.radians(.75*math.sin(t*1.05)),math.radians(.22*math.sin(t*.8+1)),0); R.location=(0,0,.10*math.sin(t*.9))
@@ -93,6 +93,8 @@ def main():
         e=D.materials["maine_hublou"].node_tree; e=next(n for n in e.nodes if n.type=="BSDF_PRINCIPLED"); e.inputs["Emission Strength"].default_value=(9+.9*math.sin(t*7)+.6*math.sin(t*17))
         if PLAN=="m_maine_noapte": p=mix((-74,-82,9),(-66,-80,8.4),ss(t/5)); to=(4,0,9.5); c.lens=33
         elif PLAN=="m_maine_aproape": p=mix((46,-27,4.2),(41,-26,4.),ss(t/4.5)); to=(12,-3,7.); c.lens=30; L.location=(8+t*2.1,-19,-.32+.05*math.sin(t*2.3))
+        elif PLAN=="m_maine_prova": p=mix((76,21,2.6),(69,18,2.9),ss(t/4.5)); to=(30,0,8.6); c.lens=29; L.location=(40-t*2.1,34,-.32); L.rotation_euler[2]=math.pi
+        elif PLAN=="m_maine_foc": p=mix((128,88,9),(122,84,9),ss((t-1.9)/5)); to=(16,0,17); c.lens=36
         else: p=(-52,-112,10); to=(12,0,17); c.lens=30
         if ex:
             u=max(0,t-.8); L.location=(-52+t*2.1,-52,-.32)

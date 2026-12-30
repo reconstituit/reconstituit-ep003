@@ -187,7 +187,7 @@ def main():
     r=sc.render; r.engine="CYCLES"; y=sc.cycles; y.device="CPU"; y.samples=int(os.environ.get("SB_SAMPLES","44")); y.use_adaptive_sampling=True; y.adaptive_threshold=.03; y.use_denoising=True; y.denoiser="OPENIMAGEDENOISE"; y.max_bounces=5; y.volume_bounces=1; y.sample_clamp_indirect=4; r.use_persistent_data=True; r.resolution_x,r.resolution_y=W,H; r.fps=30; r.image_settings.file_format="JPEG"; r.image_settings.quality=95; sc.view_settings.view_transform="AgX"; sc.view_settings.look="AgX - Medium High Contrast"; sc.view_settings.exposure=.25; r.use_motion_blur=BAZA=="m_aro_drum"; r.motion_blur_shutter=.35
     def stare(t):
         for o,B,on,ph in STA:
-            ang=80-(78*(.5-.5*math.cos((t*1.15+ph)*2*math.pi)) if on else 0); o.matrix_local=B@Matrix.Rotation(math.radians(ang),4,"Z")
+            ang=80   # ștergătoarele stau pe loc (proprietarul, 30 dec 2026); o.matrix_local=B@Matrix.Rotation(math.radians(ang),4,"Z")
         sc.world.node_tree.nodes["NM"].inputs["Location"].default_value=(t*.012,0,0)
         if BAZA=="m_aro_chei":
             D.materials["maine_apa"].node_tree.nodes["VAL"].inputs["W"].default_value=t*.35; h=6.2-5.0*ss(t/6.2)+.02*math.sin(t*2); sw=math.radians(2.2*math.sin(t*1.25)); sus.location=(1.2,7.6,h); sus.rotation_euler=(sw*.5,0,math.radians(8+7*math.sin(t*.55))); bpy.context.view_layer.update(); vf=V((18-0,30.5,21.)); cap=V((1.2,7.6,24.)); intre(biga,vf-V((0,0,3)),cap); ca=V((.1,7.6,h+4.6)); M=sus.matrix_world; intre(CB[0],cap,ca)

@@ -5,7 +5,7 @@ import bpy,math,os,sys,random
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import maine as K
 from mathutils import Vector as V, noise
-D=bpy.data; PLAN=os.environ.get("PLAN","m_racheta"); R=random.Random(1962)
+D=bpy.data; NUME=os.environ.get("PLAN","m_racheta"); VARI=NUME[-1] if NUME[-1:].isdigit() else ""; PLAN=NUME[:-1] if VARI else NUME; R=random.Random(1962)
 ss=lambda x:(lambda x:x*x*(3-2*x))(min(1,max(0,x))); mix=lambda a,b,t:tuple(p+(q-p)*t for p,q in zip(a,b))
 def nod(nt,k,**a):
     n=nt.nodes.new(k)
@@ -215,15 +215,16 @@ def main():
     r=sc.render; r.engine="CYCLES"; y=sc.cycles; y.device="CPU"; y.samples=int(os.environ.get("SB_SAMPLES","44")); y.use_adaptive_sampling=True; y.adaptive_threshold=.03; y.use_denoising=True; y.denoiser="OPENIMAGEDENOISE"; y.max_bounces=5; y.transparent_max_bounces=8; y.sample_clamp_indirect=4; r.use_persistent_data=True; r.resolution_x,r.resolution_y=W,H; r.fps=30; r.image_settings.file_format="JPEG"; r.image_settings.quality=95; sc.view_settings.view_transform="AgX"; sc.view_settings.look="AgX - Medium High Contrast"; sc.view_settings.exposure=.15
     for f in range(a,b+1):
         sc.frame_set(f); t=(f-1)/30
-        ang=math.radians(18+66*ss(t/6.2)) if PLAN=="m_racheta" else 0; piv.rotation_euler=(0,-ang,0)
+        ang=math.radians(18+66*ss(t/6.2)+(0 if not VARI else 44-40*ss(t/6.2))) if PLAN=="m_racheta" else 0; piv.rotation_euler=(0,-ang,0)
         A=V((6.9,0,1.55)); Bp=V((1.7+4.4*math.cos(ang),0,1.85+4.4*math.sin(ang)-.0)); d=(A-Bp).normalized()
         for ci,ti,yy in PIST: ci.location=A+V((0,yy,0)); ci.rotation_euler=(-d).to_track_quat("X","Z").to_euler(); ti.location=Bp+V((0,yy,0)); ti.rotation_euler=d.to_track_quat("X","Z").to_euler()
         for o,p,q,ph in umbla:
             d=math.hypot(q[0]-p[0],q[1]-p[1]); s=min(d,1.25*t+ph*2); u=s/d; o.data=mers[int(s/1.45*8)%8]; x,yy=p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u; o.location=(x,yy,hz(x,yy)); o.rotation_euler=(0,0,math.atan2(q[1]-p[1],q[0]-p[0]))
         sc.world.node_tree.nodes['NM'].inputs['Location'].default_value=(t*.02,0,0)
         if PLAN=="m_racheta": p=mix((-15.5,-21,1.25),(-14.2,-19.6,1.35),ss(t/6)); to=mix((7.5,0,5.2),(3.8,0,10.4),ss(t/6)); c.lens=24
-        else:
+        if VARI: p=mix((-9.5,-8.5,1.5),(-8.6,-8.,1.6),ss(t/5)); to=mix((3.2,0,9.5),(3.0,0,11.5),ss(t/5)); c.lens=19
+        if PLAN!="m_racheta":
             p=(-20+9*t,-8,400-10*t); to=(35+9*t,6,0); c.lens=42
             for i,nt in enumerate(N): u=ss((t-.2-i*.25)/3.4); nt.nodes["M"].inputs["Location"].default_value=(.0+t*(9+7*i),t*3,i*40.); q=nt.nodes["R"]; q.inputs[1].default_value=.38+.36*u; q.inputs[2].default_value=.62+.34*u
-        co.location=p; co.rotation_euler=(V(to)-V(p)).to_track_quat("-Z","Y").to_euler(); r.filepath=f"{out}/{PLAN}_{f:04d}.jpg"; bpy.ops.render.render(write_still=True)
+        co.location=p; co.rotation_euler=(V(to)-V(p)).to_track_quat("-Z","Y").to_euler(); r.filepath=f"{out}/{NUME}_{f:04d}.jpg"; bpy.ops.render.render(write_still=True)
 if __name__=="__main__": main()

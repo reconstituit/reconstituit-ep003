@@ -121,6 +121,7 @@ def main():
             u=t/6; z=-7.5-15*ss(u*.9+.05); e.location=(-7+2.2*t,0,z); e.rotation_euler=(0,math.radians(7.5*math.sin(math.pi*min(1,u*.9+.1))),0)
             if PLAN=="m_sub_urca": u=t/5; z=-17+15.2*ss(u*.92+.04); e.location=(-7+2.6*t,0,z); e.rotation_euler=(0,-math.radians(8*math.sin(math.pi*min(1,u*.85+.12))),0)
             p=mix((60,-50,-29),(61,-45,-31),ss(u)); to=(9+1.7*t,0,z+1.5); c.lens=25
+            if PLAN=="m_sub_urca": p=mix((-50,34,-33),(-44,31,-33),ss(u)); to=(6+2.2*t,0,z+1.5); c.lens=27
             for o,q,s,v,ph in B: h=q.z+v*1.7*((t+ph)%4.2); wx=q.x-1.2*((t+ph)%4.2)+e.location.x+6; o.location=(wx+.2*math.sin(t*4+ph),q.y+.2*math.cos(t*3.3+ph),z+8+h); o.scale=(s,s,s*.75); o.hide_render=o.location.z>-.2
         else:
             sh=V((0,0,0)); ro=0
@@ -133,6 +134,6 @@ def main():
                 R0=(.2+4.6*(1-math.exp(-max(0,q)*5)))
                 for o,d,s,v,ph in B[k*1700:(k+1)*1700]:
                     o.hide_render=q<=0; g=V((d.x*1.15,d.y,d.z*.8))*(R0*.52+.22*max(0,q))+d.normalized()*.5*noise.noise(d*1.7)*R0; o.location=V(c0)+g+V((.25*math.sin(q*3+ph),.25*math.cos(q*3+ph),max(0,q-.12)*v*1.5)); s2=s*(1.5 if d.length<1.2 else 1); o.scale=(s2,s2,s2*.8)
-            p=V((54,-43,-27))+sh; to=(8+.8*t,0,-16.5); c.lens=27
+            p=V(mix((70,-20,-41),(66,-17,-40),ss(t/5)))+sh; to=(4+.8*t,0,-17.5); c.lens=29
         co.location=p; co.rotation_euler=(V(to)-V(p)).to_track_quat("-Z","Y").to_euler(); r.filepath=f"{out}/{NUME}_{f:04d}.jpg"; bpy.ops.render.render(write_still=True)
 main()
