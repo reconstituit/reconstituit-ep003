@@ -61,7 +61,7 @@ c06_03 | c06_03
 c06_04 | c06_04
 c06_05 | g_ware
 c07_01 | m_u2*0.2; m_u2_sub+4.4*0.4
-c07_02 | m_poiana*2.6
+c07_02 | m_poiana*1.15
 c07_03 | c07_03
 c07_04 | a:u2_c~in
 c07_05 | m_racheta2*0.2; g:raza62@pot
