@@ -30,10 +30,11 @@ def comp(C,R,M,shadow=.8,rim=(255,60,40),rimk=.55,dx=26):
     R=R+inn[...,None]*np.array(rim,np.float32)*rimk; return C*(1-M[...,None])+R*M[...,None]
 def load(n): a=np.asarray(Image.open(f"{D}/{n}_isne.png")).astype(np.float32); return a[...,:3],a[...,3]/255
 # Trump, cel mai în spate
-r,a=load("trump"); a[:760,1290:]*=(np.indices(a[:760,1290:].shape)[0]>600); R,M=place(tone(r,6,238,.92,(236,226,220)),a,.735,1296-int(780*.735),-112,.5,.8); C=comp(C,R*.86,M,.75,rimk=.35)
+# oglindit la cererea proprietarului: arată spre Castro; brațul trece prin spatele lui Ceaușescu
+r,a=load("trump"); a[:600,1290:]=0; r,a=r[:,::-1].copy(),a[:,::-1].copy(); R,M=place(tone(r,6,238,.92,(236,226,220)),a,.84,1500-int((1700-760)*.84),-150,.5,.8); C=comp(C,R*.86,M,.75,rimk=.35)
 # Ceaușescu, la mijloc; umerii continuă în întuneric
-r,a=load("ceausescu"); a=cv2.GaussianBlur(cv2.erode(a,np.ones((3,3))),(0,0),.9); r=cv2.fastNlMeansDenoisingColored(r.astype(np.uint8),None,3,8,5,15).astype(np.float32); s=1.86; X,Y=690,50
-sh=Image.new("L",(W*2,H*2),0); d=ImageDraw.Draw(sh); P=[(X+75*s,Y+262*s),(X-20*s,Y+300*s),(X-60*s,Y+390*s),(X-60*s,1080),(X+372*s,1080),(X+360*s,Y+392*s),(X+318*s,Y+312*s),(X+222*s,Y+266*s)]; d.polygon([(p*2,q*2) for p,q in P],fill=255); sh=np.asarray(sh.resize((W,H),Image.LANCZOS).filter(ImageFilter.GaussianBlur(3))).astype(np.float32)/255
+r,a=load("ceausescu"); a=cv2.GaussianBlur(cv2.erode(a,np.ones((3,3))),(0,0),.9); r=cv2.fastNlMeansDenoisingColored(r.astype(np.uint8),None,3,8,5,15).astype(np.float32); s=1.56; X,Y=880,76
+sh=Image.new("L",(W*2,H*2),0); d=ImageDraw.Draw(sh); P=[(X+75*s,Y+262*s),(X-20*s,Y+300*s),(X-62*s,Y+372*s),(X-110*s,1080),(X+372*s,1080),(X+360*s,Y+392*s),(X+318*s,Y+312*s),(X+222*s,Y+266*s)]; d.polygon([(p*2,q*2) for p,q in P],fill=255); sh=np.asarray(sh.resize((W,H),Image.LANCZOS).filter(ImageFilter.GaussianBlur(3))).astype(np.float32)/255
 cl=np.ones((H,W,3),np.float32)*np.array([27,24,25]); cl*=(.8+.4*noise(1))[...,None]
 R,M=place(tone(cv2.resize(cv2.resize(r,None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC),(r.shape[1],r.shape[0]),interpolation=cv2.INTER_AREA),6,262,1.42,(246,238,230)),a,s,X,Y,.75,2.0)
 e=np.ones_like(M); xe=X+298*s; ye=Y+375*s; e*=np.clip((xe-xx)/70,0,1)*np.clip((ye-yy)/60,0,1)*np.clip((xx-X)/70,0,1); M2=np.maximum(M*np.where(yy>Y+255*s,e,1),0); gr=cv2.GaussianBlur(rng.normal(0,1,(H,W)).astype(np.float32),(0,0),1.1); R=R+gr[...,None]*13*M[...,None]; T=np.maximum(M2,sh); R=(R*M2[...,None]+cl*(1-M2)[...,None]); C=comp(C,R*.95,T,.85,rimk=.12)
@@ -41,9 +42,9 @@ e=np.ones_like(M); xe=X+298*s; ye=Y+375*s; e*=np.clip((xe-xx)/70,0,1)*np.clip((y
 r,a=load("castro"); hh,ww=a.shape; j=Image.new("L",(ww*3,hh*3),0); d=ImageDraw.Draw(j)
 for P in([(-9,306),(4,316),(104,384),(72,428),(8,508),(-9,516)],[(-9,522),(60,492),(110,487),(200,505),(258,492),(288,458),(330,470),(380,500),(500,505),(506,536),(560,568),(602,620),(613,645),(652,682),(682,722),(702,790),(720,900),(724,985),(-9,985)]): d.polygon([(3*p,3*q) for p,q in P],fill=255)
 j=np.asarray(j.resize((ww,hh),Image.LANCZOS)).astype(np.float32)/255; a=np.maximum(a*np.where((np.indices(a.shape)[0]>505)&(j<.02),0,1),j)
-R,M=place(tone(r,14,226,.90,(255,250,242)),a,1.62,-48,-48,.55,1.3); C=comp(C,R,M,.95,rimk=.6,dx=34)
+R,M=place(tone(r,14,226,.90,(255,250,242)),a,1.5,-92,-34,.55,1.2); C=comp(C,R,M,.95,rimk=.6,dx=34)
 # ---- jos întunecat, granulație, text
-g=np.clip((yy-560)/520,0,1)**1.1*np.clip((xx-300)/900,.35,1); C=C*(1-.88*g)[...,None]; C*= (1-.35*np.clip(np.hypot((xx-960)/1250,(yy-520)/760)-.75,0,1))[...,None]; C+=rng.normal(0,3.2,(H,W,1))
+g=np.clip((yy-560)/360,0,1)**.9*np.clip((xx-420)/380,.18,1); C=C*(1-.88*g)[...,None]; C*= (1-.35*np.clip(np.hypot((xx-960)/1250,(yy-520)/760)-.75,0,1))[...,None]; C+=rng.normal(0,3.2,(H,W,1))
 im=Image.fromarray(np.clip(C,0,255).astype(np.uint8)); f1=ImageFont.truetype(F,170); f2=ImageFont.truetype(F,372); xr=1872
 def txt(t,f,x,y,c):
     global im; s=Image.new("L",(W,H),0); ImageDraw.Draw(s).text((x,y),t,font=f,fill=255,anchor="rs",stroke_width=20); im.paste((0,0,0),(8,10),s.filter(ImageFilter.GaussianBlur(14)).point(lambda v:int(v*.9))); ImageDraw.Draw(im).text((x,y),t,font=f,fill=c,anchor="rs",stroke_width=9,stroke_fill=(0,0,0))
