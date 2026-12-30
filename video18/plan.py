@@ -71,7 +71,7 @@ c07_08 | m_sub*2.6; m_sub_semnal@afară*0.8; c07_09@înăuntru
 c07_09 | c07_09~in*2.6; m_sub_semnal@capitanul*4.0
 c07_10 | c07_10; c07_10@o~in*2.6
 c07_11 | c07_11~left; c07_11@vasilii~in*2.6
-c07_12 | c07_11~right*4.0; s6_iese@dar
+c07_12 | c07_11~right*4.0; m_sub_urca@dar
 c07_13 | m_racheta*4.0; g:schimb@iar
 c07_14 | c07_14
 c07_15 | c07_14~in*2.6; g:turcia62@rachetele
@@ -82,15 +82,15 @@ c08_03 | b_radio~right*2.0; c08_04@aflase~left
 c08_04 | c08_04~in*2.0
 c08_05 | c08_05; c08_05@conducerea~in*2.4
 c08_06 | c08_01~right*4.0; c08_05@fără~left*4.0
-c08_07 | c08_07; c08_07@ministrul~in*2.4; a:manescu@cere
+c08_07 | c08_07; c08_07@ministrul~in*2.4; c08_08@cere~left
 c08_08 | a:rusk~in; c08_08@dean~left
 c08_09 | c08_08~in*2.2; g:mesaj1@românia; g:mesaj2@și
 c08_10 | c08_08~right*4.2
 c08_11 | c07_14~left*4.0
 c08_12 | c08_12; c08_12@vorbește~in*2.4; c08_12@și~left*4.2
-c09_01 | a:castro72; a:castro72b@pe
+c09_01 | c09_01~in; c09_01@pe~right*2.4
 c09_02 | c09_02; c09_04@de~left
-c09_03 | a:ceausescu73; a:ceausescu73b@primește
+c09_03 | c04_12~left*0.4; c09_03@primește~in
 c09_04 | y_folder~in*0.4; c09_08@noi; c09_04@cuba#2~in*2.4
 c09_05 | m_uzina_creste*0.2; m_uzina_creste@crește*3.0; g:moa@se
 c09_06 | c09_05; c09_05@e~in*2.6
@@ -116,7 +116,7 @@ c11_09 | c11_08~in*2.2; c09_08@mai~right*5.0; c01_02a@la~left*4.4!rain
 c11_10 | c09_04~right*4.2; g:an97@din
 c11_11 | y_vote
 c11_12 | c09_04~in*5.4; g:gram0@n
-c12_01 | y_pen; a:cabrisas@ricardo
+c12_01 | y_pen; c12_01@ricardo~in
 c12_02 | b_file~in
 c12_03 | c12_03; g:datoria@azi
 c12_04 | c12_04; c12_04@și~left*4.8; c12_04@o~in*2.4
@@ -175,9 +175,9 @@ c17_02 | g:lipsa; f_boats@nu#2
 c17_03 | x_hobby; g:raza@încărcate
 c17_04 | g:aproape; a:keywest@vasele~left
 c17_05 | y_briefing; x_senate@oficialii~left; g:iminent@că
-c17_06 | a:onu; h_un@se~right
+c17_06 | h_un; c17_07@se~right
 c17_07 | c17_07; c17_07@ambasadorul#2~in*2.6; d_podium@tratează~right
-c17_08 | a:onu~right*2.4; y_clock@peste
+c17_08 | c17_07~right*2.4; y_clock@peste
 c17_09 | c17_07~left*4.6; g:veto@ar
 c17_10 | c08_12~right*4.4; y_hall@fără
 c17_11 | g:doua_versiuni; f_chain@cuba

@@ -1,4 +1,4 @@
-"""Submarinul B-59 (proiect 641), sub apă, 27 octombrie 1962. PLAN=m_sub (coboară, marea se închide deasupra) | m_sub_semnal (încărcăturile de semnalizare)
+"""Submarinul B-59 (proiect 641), sub apă, 27 octombrie 1962. PLAN=m_sub (coboară, marea se închide deasupra) | m_sub_semnal (încărcăturile de semnalizare) | m_sub_urca (iese la suprafață)
 Cote: 91,3 x 7,5 m, pescaj ~5 m. Profilul citit punct cu punct din „Foxtrot class SS.svg” (Wikimedia Commons, folosit doar pentru cote): 1437 px = 91,3 m, x=0 la pupă."""
 import bpy,math,os,sys,random
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -118,7 +118,9 @@ def main():
         gm.node_tree.nodes["G"].inputs["W"].default_value=t*.16
         for i,g in enumerate(E): g.rotation_euler=(t*7*(1 if i else -1),0,0)
         if not semnal:
-            u=t/6; z=-7.5-15*ss(u*.9+.05); e.location=(-7+2.2*t,0,z); e.rotation_euler=(0,math.radians(7.5*math.sin(math.pi*min(1,u*.9+.1))),0); p=mix((60,-50,-29),(61,-45,-31),ss(u)); to=(9+1.7*t,0,z+1.5); c.lens=25
+            u=t/6; z=-7.5-15*ss(u*.9+.05); e.location=(-7+2.2*t,0,z); e.rotation_euler=(0,math.radians(7.5*math.sin(math.pi*min(1,u*.9+.1))),0)
+            if PLAN=="m_sub_urca": u=t/5; z=-17+15.2*ss(u*.92+.04); e.location=(-7+2.6*t,0,z); e.rotation_euler=(0,-math.radians(8*math.sin(math.pi*min(1,u*.85+.12))),0)
+            p=mix((60,-50,-29),(61,-45,-31),ss(u)); to=(9+1.7*t,0,z+1.5); c.lens=25
             for o,q,s,v,ph in B: h=q.z+v*1.7*((t+ph)%4.2); wx=q.x-1.2*((t+ph)%4.2)+e.location.x+6; o.location=(wx+.2*math.sin(t*4+ph),q.y+.2*math.cos(t*3.3+ph),z+8+h); o.scale=(s,s,s*.75); o.hide_render=o.location.z>-.2
         else:
             sh=V((0,0,0)); ro=0
