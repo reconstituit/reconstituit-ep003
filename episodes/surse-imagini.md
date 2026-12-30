@@ -28,3 +28,19 @@
 | casa_alba | North Façade White House.JPG, Nishkid64, 2007, domeniu public (Commons) |
 | capitol | Flickr - USCapitol - Snow covered steps.jpg | Architect of the Capitol | iarna 2009–2010 | domeniu public | https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_Snow_covered_steps.jpg |
 | relief (scenele m_*) | ETOPO1 / SRTM (NOAA, NASA), domeniu public; lumini nocturne: NASA Earth Observatory, Black Marble, domeniu public |
+
+## Versiunea completă (30 dec 2026)
+| Fișier | Titlu | Autor | Dată | Licență | Pagina |
+|---|---|---|---|---|---|
+| castro59 | Fidel Castro - MATS Terminal Washington 1959.jpg |  | 1959-04-15 | Public domain | https://commons.wikimedia.org/wiki/File:Fidel_Castro_-_MATS_Terminal_Washington_1959.jpg |
+| castro59b | Fidel Castro and Christian Herter.jpg | Warren K. Leffler | 1959-04-16 | Public domain | https://commons.wikimedia.org/wiki/File:Fidel_Castro_and_Christian_Herter.jpg |
+| castro_havana | Fidel Castro's entry into Havana, 1959.jpg | Desconhecido | 1959-01-08 | Public domain | https://commons.wikimedia.org/wiki/File:Fidel_Castro%27s_entry_into_Havana,_1959.jpg |
+| dej | E395 End of collectivization meeting medals.jpg | unknown, image comes from the Romanian National Archives | 1962-03-05 | Attribution | https://commons.wikimedia.org/wiki/File:E395_End_of_collectivization_meeting_medals.jpg |
+| rusk | Advisors, Secretary of State Dean Rusk - NARA - 192546.tif | Yoichi Okamoto | 16 September 1968dat | Public domain | https://commons.wikimedia.org/wiki/File:Advisors,_Secretary_of_State_Dean_Rusk_-_NARA_-_192546.tif |
+| rev89 | TAB-71 during Romanian Revolution of 1989.jpg | Oliver M. GRUER-LAVIN from WIEN / VIENNA (JINJA / UGANDA), Ö | 2008-08-24 15:17 | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:TAB-71_during_Romanian_Revolution_of_1989.jpg |
+| obama | Handshake between the President and Cuban President Raúl Castro.jpg | The White House from Washington, DC | 2015-04-11 15:53 | Public domain | https://commons.wikimedia.org/wiki/File:Handshake_between_the_President_and_Cuban_President_Ra%C3%BAl_Castro.jpg |
+| obama16 | Barack Obama and Raúl Castro at the Palace of the Revolution in Havana, Cuba 03.21.16.jpg | Pete Souza | Taken on 21 March 20 | Public domain | https://commons.wikimedia.org/wiki/File:Barack_Obama_and_Ra%C3%BAl_Castro_at_the_Palace_of_the_Revolution_in_Havana,_Cuba_03.21.16.jpg |
+| obama16b | Obama and Raul Castro baseball.jpg | White House | 2016-03-22 | Public domain | https://commons.wikimedia.org/wiki/File:Obama_and_Raul_Castro_baseball.jpg |
+| jfk | President John F. Kennedy meets with the Ambassador of Italy, Sergio Fenoaltea in the White House Oval Office, Washington, D.C. on 26 May 1961 - 2.jpg | Robert LeRoy Knudsen (1929-1989) | 1961-05-26 | Public domain | https://commons.wikimedia.org/wiki/File:President_John_F._Kennedy_meets_with_the_Ambassador_of_Italy,_Sergio_Fenoaltea_in_the_White_House_Oval_Office,_Washington,_D.C._on_26_May_1961_-_2.jpg |
+| jfk22 | Signing Cuba Quarantine Proclamation. President Kennedy. White House, Oval Office. - NARA - 194218.jpg | Robert LeRoy Knudsen | 23 October 1962date  | Public domain | https://commons.wikimedia.org/wiki/File:Signing_Cuba_Quarantine_Proclamation._President_Kennedy._White_House,_Oval_Office._-_NARA_-_194218.jpg |
+| chavez | Néstor Kirchner y Hugo Chávez-Venezuela-Julio 2004.jpg | Casa Rosada | 2004-07 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:N%C3%A9stor_Kirchner_y_Hugo_Ch%C3%A1vez-Venezuela-Julio_2004.jpg |
