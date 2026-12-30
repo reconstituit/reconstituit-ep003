@@ -26,7 +26,7 @@ c02_13 | g:chirie
 c02_14 | c02_14; c02_14@după~in*2.6; c02_15@din~right
 c02_15 | c02_15~in*2.0
 c02_16 | c02_15~left*3.6; y_folder@și~right*0.2; y_folder+6.0~in*2.0
-c03_01 | m_150
+c03_01 | m_150; c_strait@kilometri~in*2.4
 c03_02 | c03_02; c03_02+3.0~in*2.8; c04_02+5.4~left
 c03_03 | c03_03; c03_03@nichelul~in*2.4; g:nichel@fără
 c03_04 | c03_03~left*3.4; c04_15@sunt~right
