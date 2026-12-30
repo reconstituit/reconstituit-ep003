@@ -1,0 +1,29 @@
+name: lipire
+# lipește părțile unei randări terminate, fără apt (oglinda se blochează uneori)
+on:
+  workflow_dispatch:
+    inputs:
+      run: {description: "id-ul rulării cu părțile", required: true}
+      tag: {description: "tag Release", required: true}
+      sunet: {default: "audio/mix18.m4a"}
+      nume: {default: "reconstituit_cuba"}
+permissions: {contents: write, actions: read}
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: renders, path: r}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "p_*", merge-multiple: true, path: parts, run-id: "${{ inputs.run }}", github-token: "${{ github.token }}"}
+      - env: {GH_TOKEN: "${{ github.token }}", TAG: "${{ inputs.tag }}", GH_REPO: "${{ github.repository }}", N: "${{ inputs.nume }}", A: "${{ inputs.sunet }}"}
+        run: |
+          pip install -q imageio-ffmpeg --break-system-packages || pip install -q imageio-ffmpeg
+          F=$(python3 -c "import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())")
+          for f in parts/p_*.mp4; do echo "file '$f'"; done > l.txt; wc -l l.txt; test $(wc -l < l.txt) = 20
+          V=${N}_1080p.mp4; P=${N}_720p.mp4
+          $F -v error -y -f concat -safe 0 -i l.txt -i "r/$A" -map 0:v -map 1:a -c copy -movflags +faststart $V
+          $F -v error -y -i $V -vf scale=1280:-2 -c:v libx264 -preset medium -crf 25 -maxrate 1300k -bufsize 2600k -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart $P
+          ls -la *.mp4
+          gh release create "$TAG" $V $P --title "$TAG" --notes "$N"
+          cd r; git config user.name bot; git config user.email bot@users.noreply.github.com; mkdir -p preview; cp ../$P preview/; git add -A; git commit -qm "previzualizare $TAG"; git push -q origin HEAD:renders || (git pull -q --rebase origin renders && git push -q origin HEAD:renders)
