@@ -16,7 +16,7 @@ def harta_noapte(c,t,d,T):
     P=_harta(c,t,d,(-80.2,22.6),150,"apr"); u=eo(pr(t,.2,d*.95)); lbl(c,P,*HAV,"Havana",t-.3,z=54)
     for i in range(4): a=(-84.6+.18*i,27.2-.12*i); b=(-82.75+.14*i,23.75+.05*i); q=(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u); x,y=P(*q); x0,y0=P(*a); line(c,x0,y0,x,y,ORG,.35,3); vechi.jet(c,x,y,.55,math.atan2(P(*b)[1]-y0,P(*b)[0]-x0),INK,1.) if True else None
     text(c,"4 AVIOANE",W/2,H-110,110,INK,eo(pr(t,.6,.3)),B,"c",6); nota(c,"traseu schematic",t,.8)
-def an61(c,t,d,T): _duo(c,t,"1961","ultimul atac direct",420,90)
+def an61(c,t,d,T): _duo(c,t,"1961","ultimul atac direct până în 2026",420,90)
 def trei_fire(c,t,d,T): [ (text(c,s,W/2,380+i*190,150,ORG if i==2 else INK,eo(pr(t,.05+i*.35,.3)),B,"c",6)) for i,s in enumerate(("O RACHETĂ","O UZINĂ","O DATORIE CĂTRE ROMÂNIA"))]
 def ani400(c,t,d,T): _duo(c,t,"400 DE ANI","sub coroana Spaniei",330,100)
 def sclavie(c,t,d,T):
@@ -67,7 +67,7 @@ def an2013(c,t,d,T): _duo(c,t,"2013","termenul promis de Venezuela",420,90)
 def cartela(c,t,d,T): _duo(c,t,"1962","de atunci există cartela",420,90)
 def chifla(c,t,d,T):
     k=eo(pr(t,1.2,.6))
-    for i,(g,s) in enumerate(((80,"era"),(40,"acum"))): q=eo(pr(t,.1+i*1.1,.3)); x=600+i*720; r=170 if i==0 else 170*(1-.29*k); c.save(); c.translate(x,470); c.scale(1.25,1); circ(c,0,0,r,(.85,.62,.36),q); c.restore(); text(c,f"{g} g",x,800,200,INK if i==0 else ORG,q,B,"c"); text(c,s,x,880,64,GREY,q,MD,"c")
+    for i,(g,s) in enumerate(((80,"era"),(40,"2026"))): q=eo(pr(t,.1+i*1.1,.3)); x=600+i*720; r=170 if i==0 else 170*(1-.29*k); c.save(); c.translate(x,470); c.scale(1.25,1); circ(c,0,0,r,(.85,.62,.36),q); c.restore(); text(c,f"{g} g",x,800,200,INK if i==0 else ORG,q,B,"c"); text(c,s,x,880,64,GREY,q,MD,"c")
 def salariu(c,t,d,T): text(c,"6.900 PESOS",W/2,470,250,INK,eo(t/.25),B,"c",4); text(c,"salariul mediu",W/2,560,72,GREY,eo(pr(t,.2,.3)),MD,"c",1); text(c,"3.000",W/2,790,200,ORG,eo(pr(t,1.6,.3)),B,"c",4); text(c,"30 de ouă",W/2,870,72,GREY,eo(pr(t,1.8,.3)),MD,"c",1)
 def luna(c,t,d,T):
     n=0
@@ -81,7 +81,7 @@ def medici(c,t,d,T):
     x0,y0=P(-79,22); [arc(c,(x0,y0),P(*q),eo(pr(t,.2+i*.06,.6)),60,ORG,2,.55) or circ(c,*P(*q),8,INK,eo(pr(t,.6+i*.06,.3))) for i,q in enumerate(Q)]; text(c,"24.000+ DE MEDICI · ~50 DE ȚĂRI",W/2,H-110,104,INK,eo(pr(t,.6,.3)),B,"c",3)
 def pareri(c,t,d,T): q=at(T,"c14_10","Washingtonul,",3.); text(c,"„SOLIDARITATE”",W/2,440,190,INK,eo(pr(t,.5,.3)),B,"c",4); text(c,"Havana",W/2,520,64,GREY,eo(pr(t,.2,.3)),MD,"c"); text(c,"„MUNCĂ FORȚATĂ”",W/2,730,190,ORG,eo(pr(t,1.8,.3)),B,"c",4); text(c,"Washington",W/2,810,64,GREY,eo(pr(t,1.6,.3)),MD,"c")
 def sugari(c,t,d,T): text(c,"MORTALITATEA INFANTILĂ",W/2,340,100,INK,eo(t/.3),SB,"c",5); [ (rect(c,620,430+i*170,680*v*eo(pr(t,.4+i*.3,.8)),110,col,1),text(c,s,590,512+i*170,80,INK,eo(pr(t,.3+i*.3,.3)),SB,"r")) for i,(s,v,col) in enumerate((("Cuba",.86,ORG),("SUA",1.,BLU)))]; nota(c,"cifre oficiale, începutul anilor 2000 · lungimile sunt schematice",t,.8)
-def milion(c,t,d,T): _duo(c,t,"PESTE 1.000.000","au plecat din 2021 încoace",236,100)
+def milion(c,t,d,T): _duo(c,t,"PESTE 1.000.000","au plecat, 2021–2026",236,100)
 def rachetadrona(c,t,d,T): text(c,"1962",W/2-420,420,130,GREY,eo(t/.25),B,"c"); text(c,"RACHETE",W/2-420,620,190,INK,eo(pr(t,.1,.3)),B,"c",3); line(c,W/2,340,W/2,680,INK,.5,4); text(c,"2026",W/2+420,420,130,GREY,eo(pr(t,1.0,.3)),B,"c"); text(c,"DRONE",W/2+420,620,190,ORG,eo(pr(t,1.1,.3)),B,"c",3)
 def granma2(c,t,d,T): text(c,"„GRANMA”",W/2,620,360,ORG,eo(t/.2),B,"c",6)
 def ranit(c,t,d,T): text(c,"1 RĂNIT",W/2,600,320,INK,eo(t/.25),B,"c",5); text(c,"spune Cuba",W/2,720,84,GREY,eo(pr(t,.3,.3)),MD,"c",1)

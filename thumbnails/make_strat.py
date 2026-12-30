@@ -28,7 +28,7 @@ def comp(C,R,M,shadow=.8,rim=(255,60,40),rimk=.55,dx=26):
     sh=cv2.GaussianBlur(np.roll(M,dx,1),(0,0),38); C=C*(1-shadow*sh)[...,None]
     inn=np.clip(M-cv2.GaussianBlur(np.roll(np.roll(M,-7,1),5,0),(0,0),6),0,1)*M   # lumină roșie pe marginea din dreapta
     R=R+inn[...,None]*np.array(rim,np.float32)*rimk; return C*(1-M[...,None])+R*M[...,None]
-def load(n): a=np.asarray(Image.open(f"{D}/{n}_isne.png")).astype(np.float32); return a[...,:3],a[...,3]/255
+def load(n): a=np.asarray(Image.open(f"{D}/{n}_isne.png")).astype(np.float32); m=a[...,3]/255; from scipy.ndimage import binary_fill_holes as bf; return a[...,:3],np.maximum(m,bf(m>.5).astype(np.float32)*(cv2.erode(bf(m>.5).astype(np.uint8),np.ones((5,5)))))
 # Ceaușescu, cel mai în spate; umerii continuă în întuneric
 r,a=load("ceausescu"); a=cv2.GaussianBlur(cv2.erode(a,np.ones((3,3))),(0,0),.9); r=cv2.fastNlMeansDenoisingColored(r.astype(np.uint8),None,3,8,5,15).astype(np.float32); s=1.32; X,Y=935,22
 sh=Image.new("L",(W*2,H*2),0); d=ImageDraw.Draw(sh); P=[(X+75*s,Y+262*s),(X-20*s,Y+300*s),(X-62*s,Y+372*s),(X-110*s,1080),(X+372*s,1080),(X+360*s,Y+392*s),(X+318*s,Y+312*s),(X+222*s,Y+266*s)]; d.polygon([(p*2,q*2) for p,q in P],fill=255); sh=np.asarray(sh.resize((W,H),Image.LANCZOS).filter(ImageFilter.GaussianBlur(3))).astype(np.float32)/255

@@ -118,7 +118,7 @@ c11_11 | y_vote
 c11_12 | c09_04~in*5.4; g:gram0@n
 c12_01 | y_pen; c12_01@ricardo~in
 c12_02 | b_file~in
-c12_03 | c12_03; g:datoria@azi
+c12_03 | c12_03; g:datoria@ajunge
 c12_04 | c12_04; c12_04@și~left*4.8; c12_04@o~in*2.4
 c12_05 | g_scale
 c12_06 | y_folder~left*2.6; g:sterge@ștergem; b_file@cine~left
@@ -148,7 +148,7 @@ c14_13 | c14_13; c14_13@joacă~in*2.4
 c14_14 | c14_14
 c15_01 | c04_13b~in*2.6; c11_06@apoi~left*4.6; c11_07@pe~in*2.4
 c15_02 | c14_14~in*2.4
-c15_03 | g:milion; c15_03@mai
+c15_03 | g:milion; c15_03@oameni
 c15_04 | c15_04
 c15_05 | c15_04~in*2.4
 c16_01 | g:venezuela; b_caracas@îl
@@ -177,18 +177,18 @@ c17_04 | a:keywest; g:aproape@vasele
 c17_05 | y_briefing; x_senate@oficialii~left; g:iminent@că
 c17_06 | h_un; c17_07@se~right
 c17_07 | c17_07; c17_07@ambasadorul#2~in*2.6; d_podium@tratează~right
-c17_08 | c17_07~right*2.4; y_clock@peste
+c17_08 | c17_07~right*2.4; y_clock@mai
 c17_09 | c17_07~left*4.6; g:veto@ar
 c17_10 | c08_12~right*4.4; y_hall@fără
 c17_11 | g:doua_versiuni; f_chain@cuba
-c17_12 | f_chain~in*2.4; f_gate@n~left*2.6
+c17_12 | f_chain~in*2.4; f_gate@nimeni~left*2.6
 c18_01 | m_maine_aproape*5.0; m_maine_explozie@a*1.0; m_port@nici*0.4
 c18_02 | f_gate~right*3.6; c04_17@care~right*4.4; c_wave@poate~right*2.2
-c18_03 | m_racheta*5.6; b_dark@azi~in*2.6
+c18_03 | m_racheta*5.6; b_dark@64~in*2.6
 c18_04 | b_port~in*2.4; c05_07@sovieticii~left*4.6; m_aro_chei@noi*3.6; c13_01@venezuela~left*4.6; g_flags@fiecare~left*4.4
 c18_05 | c18_05
 c18_06 | m_uzina_ruina*4.0
-c18_07 | c03_03~right*4.8; c03_03@s~in*6.0
+c18_07 | c03_03~right*4.8; c03_03@s~in*6.0; m_uzina_ruina@fără*1.6
 c18_08 | c18_08
 c18_09 | c12_04~left*4.6; m_uzina_ruina@uzina*5.4
 c18_10 | c18_10; c18_10@și~in*2.6
@@ -210,12 +210,12 @@ for k in S:
 def lab(k,kind,id_): return {} if k in("T","Z") or kind in("g","a") else {"lab":"RECONSTITUIRE"}
 def D(k,i,**o): S[k][i][3].update(o)
 for k,i,g in(("c01_05",0,"m_impact"),("c03_01",0,"m_150"),("c05_01",1,"m_golful2"),("c16_16",1,"m_zbor"),("c16_18",0,"m_32")): D(k,i,g=g)
-for k,i,d in(("c02_02",0,"OCTOMBRIE 1492"),("c02_05",0,"15 FEBRUARIE 1898"),("c04_01",0,"DECEMBRIE 1946"),("c04_03",0,"1952"),("c04_06",0,"NOIEMBRIE 1956"),("c04_13",0,"REVELION 1959"),("c05_01",0,"APRILIE 1961"),("c06_01",0,"FEBRUARIE 1962"),("c07_01",0,"OCTOMBRIE 1962"),("c08_02",0,"23 OCTOMBRIE 1962"),("c08_07",0,"OCTOMBRIE 1963"),("c09_01",0,"MAI 1972"),("c09_03",0,"1973"),("c09_04",0,"1975"),("c10_02",1,"ANII ’80"),("c11_01",0,"DECEMBRIE 1989"),("c11_06",0,"VARA 1994"),("c11_09",0,"FEBRUARIE 1995"),("c12_06",0,"2014"),("c13_05",0,"DECEMBRIE 2014"),("c13_06",0,"MARTIE 2016"),("c14_01",1,"AZI"),("c16_01",1,"3 IANUARIE 2026"),("c16_03",0,"16 MARTIE 2026"),("c16_10",0,"11 DECEMBRIE 2026"),("c16_14",0,"24 DECEMBRIE 2026"),("c17_06",0,"29 DECEMBRIE 2026")): D(k,i,date=d)
+for k,i,d in(("c02_02",0,"OCTOMBRIE 1492"),("c02_05",0,"15 FEBRUARIE 1898"),("c04_01",0,"DECEMBRIE 1946"),("c04_03",0,"1952"),("c04_06",0,"NOIEMBRIE 1956"),("c04_13",0,"REVELION 1959"),("c05_01",0,"APRILIE 1961"),("c06_01",0,"FEBRUARIE 1962"),("c07_01",0,"OCTOMBRIE 1962"),("c08_02",0,"23 OCTOMBRIE 1962"),("c08_07",0,"OCTOMBRIE 1963"),("c09_01",0,"MAI 1972"),("c09_03",0,"1973"),("c09_04",0,"1975"),("c10_02",1,"ANII ’80"),("c11_01",0,"DECEMBRIE 1989"),("c11_06",0,"VARA 1994"),("c11_09",0,"FEBRUARIE 1995"),("c12_06",0,"2014"),("c13_05",0,"DECEMBRIE 2014"),("c13_06",0,"MARTIE 2016"),("c14_01",1,"2026"),("c16_01",1,"3 IANUARIE 2026"),("c16_03",0,"16 MARTIE 2026"),("c16_10",0,"11 DECEMBRIE 2026"),("c16_14",0,"24 DECEMBRIE 2026"),("c17_06",0,"29 DECEMBRIE 2026")): D(k,i,date=d)
 BG=dict(harta_noapte="b_dark",an61="c_wave",trei_fire="c12_04",ani400="c02_02",sclavie="c02_04",doua_luni="c02_09",drept="c02_11",guantanamo="",chirie="c02_15",nichel="c03_03",granma="c04_17",miliarde2="c04_15",raza62="",blocada="",schimb="",turcia62="",blocul="",mesaj1="c08_08",mesaj2="c08_08",moa="",mil84="c12_03",tur="",proc75="c11_02",treime="c11_04",plute="",an97="c09_04",gram0="c09_04",datoria="c12_03",sterge="c12_04",an2013="c11_02",cartela="c14_05",chifla="c14_04",salariu="c14_05",luna="c14_05",medici="",pareri="c13_02",sugari="c14_08",milion="c15_03",venezuela="",satelit="@lumini",d300="c_file",rachetadrona="m_racheta",turcia="",basme="a_phone",cisterne="",ordin="a_order",granma2="f_gate",ranit="e_door",lipsa="f_lens",raza="",aproape="",iminent="x_senate",veto="c17_07",doua_versiuni="f_chain",end2="c18_10")
 BG["rachetadrona"]="c07_03"
 M=[("heist","c01_01",-.2,"T",4.4,.05,3.,1),("memory_piano","c02_05",0,"c02_07",.4,2.,.5,0),("heist","c04_06",-.2,"c04_10",2.,1.5,2.5,0),("memory_piano","c05_04",0,"c05_06",0,1.5,3.,-1),("vault_run","c07_01",-.2,"c07_04",1.,1.2,.6,0),("vault_run","c07_07",0,"c07_12",2.6,2.,3.,1),("heist","c08_07",-.2,"c08_10",2.,1.5,2.5,-1),("vault_run","c10_01",-.2,"c10_05",1.2,1.,1.5,0),("memory_piano","c11_01",0,"c11_03",2.,1.5,3.,-1),("memory_piano","c11_06",0,"c11_08",0,1.5,2.5,0),("heist","c12_01",-.2,"c12_04",1.,1.2,2.5,0),("memory_piano","c14_11",0,"c15_05",1.6,2.,3.5,0),("vault_run","c16_10",-.2,"c16_14",1.,1.5,2.5,0),("heist","c16_15",-.2,"c16_18",3.2,.3,2.,1),("memory_piano","c18_01",0,"END",0,2.5,4.5,0)]
 MUZICA=M
 LOVITURI=[(("c01_05",1.6),.36),(("T",.45),.34),(("c02_07",.3),.36),(("c05_03",.9),.28),(("c07_04",.1),.32),(("c07_10",3.),.28),(("c11_02",2.6),.24),(("c12_03",4.),.26),(("c16_18",1.0),.32),(("c18_05",.1),.24)]
-AMBIANTE=[("valuri","c02_01",0,4.,-34),("valuri","c04_08",0,5.,-29),("valuri","c05_04",0,3.,-33),("bubuit","c02_07",.3,3.5,-24),("bubuit","c07_08",3.2,3.,-28),("bubuit","c01_05",1.6,3.,-25),("jet","c01_03",1.5,4.,-31),("motor","c05_02",0,5.,-33),("motor","c10_03",0,4.,-34),("valuri","c11_07",0,4.,-33),("valuri","c18_05",0,3.,-31),("vant","c18_06",0,4.,-32),("vant","c13_04",0,3.,-33)]
+AMBIANTE=[("valuri","c02_01",0,4.,-34),("valuri","c04_08",0,5.,-29),("valuri","c05_04",0,3.,-33),("bubuit","c02_07",.3,3.5,-24),("bubuit","c07_08",3.2,3.,-28),("bubuit","c01_05",1.6,3.,-25),("jet","c01_03",2.9,4.,-31),("motor","c05_02",0,5.,-33),("motor","c10_03",0,4.,-34),("valuri","c11_07",0,4.,-33),("valuri","c18_05",0,3.,-31),("vant","c18_06",0,4.,-32),("vant","c13_04",0,3.,-33)]
 AMB_ID={}
 EFECTE=[("rain_soft","c01_02a",0,-30),("paper","c02_14",.1,-32),("cabinet","c02_15",.1,-30),("cell_door","c04_05",.2,-27),("money","c04_02",0,-32),("steel_door","c05_01",.2,-32),("wire_snap","c06_05",.1,-32),("cabinet","c06_04",.1,-32),("phone_line","c07_09",0,-32),("cabinet","c07_14",.2,-29),("phone_line","c08_04",0,-31),("van_pass","c08_05",0,-30),("coupling","c08_12",.6,-28),("money","c12_04",.1,-30),("breach","c11_08",.5,-29),("court_room","c10_06",0,-34),("steps_leaves","c14_03",0,-37),("night_crickets","c14_13",0,-32),("tick","c14_04",.2,-33),("crow","c14_01",.3,-34),("raid_shouts","b_pots",0,-32),("steel_door","c04_18",.2,-34),("snow_steps","c18_10",0,-32),("paper","c02_09",0,-32)]
