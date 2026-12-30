@@ -12,6 +12,6 @@ for i in(0,2,1):
     x0,x1=X[i]; w=x1-x0; im=panou(P[i],w,((92,96,104),(120,122,126),(92,96,104))[i]); m=Image.new("L",(w,H),0); d=ImageDraw.Draw(m); l=0 if i==0 else SK; r=w if i==2 else w-SK; d.polygon([(l if i else 0,0),(w,0),(r,H),(0,H)],fill=255); S.paste(im,(x0,0),m)
 d=ImageDraw.Draw(S); [d.line([(x+SK,-10),(x,H+10)],fill=(226,30,28),width=16) for x in(610,1220)]
 g=Image.new("L",(1,H)); [g.putpixel((0,y),int(225*max(0,(y-560)/520)**1.1)) for y in range(H)]; S.paste((0,0,0),(0,0),g.resize((W,H)))
-f=ImageFont.truetype(F,300); s1,s2="DE CE ","CUBA?"; w1=d.textlength(s1,font=f); w2=d.textlength(s2,font=f); x=(W-w1-w2)/2; y=725; d=ImageDraw.Draw(S)
+f=ImageFont.truetype(F,270); s1,s2="DE CE ","CUBA?"; w1=d.textlength(s1,font=f); w2=d.textlength(s2,font=f); x=(W-w1-w2)/2; y=705; d=ImageDraw.Draw(S)
 for t,xx,c in((s1,x,(255,255,255)),(s2,x+w1,(255,38,30))): d.text((xx,y),t,font=f,fill=c,stroke_width=16,stroke_fill=(0,0,0))
 S.resize((1280,720),Image.LANCZOS).save(out,quality=93)
