@@ -45,8 +45,8 @@ j=np.asarray(j.resize((ww,hh),Image.LANCZOS)).astype(np.float32)/255; a=np.maxim
 R,M=place(tone(r,14,226,.90,(255,250,242)),a,1.5,-92,-34,.55,1.2); C=comp(C,R,M,.95,rimk=.6,dx=34)
 # ---- jos întunecat, granulație, text
 g=np.clip((yy-560)/360,0,1)**.9*np.clip((xx-420)/380,.18,1); C=C*(1-.88*g)[...,None]; C*= (1-.35*np.clip(np.hypot((xx-960)/1250,(yy-520)/760)-.75,0,1))[...,None]; C+=rng.normal(0,3.2,(H,W,1))
-im=Image.fromarray(np.clip(C,0,255).astype(np.uint8)); f1=ImageFont.truetype(F,150); f2=ImageFont.truetype(F,250); L1,L2=sys.argv[-2:]; xr=1872
+im=Image.fromarray(np.clip(C,0,255).astype(np.uint8)); f1=ImageFont.truetype(F,150); f2=ImageFont.truetype(F,246); L1,L2=sys.argv[-2:]; xr=1872
 def txt(t,f,x,y,c):
     global im; s=Image.new("L",(W,H),0); ImageDraw.Draw(s).text((x,y),t,font=f,fill=255,anchor="rs",stroke_width=20); im.paste((0,0,0),(8,10),s.filter(ImageFilter.GaussianBlur(14)).point(lambda v:int(v*.9))); ImageDraw.Draw(im).text((x,y),t,font=f,fill=c,anchor="rs",stroke_width=9,stroke_fill=(0,0,0))
-txt(L1,f1,xr-6,676,(255,255,255)); txt(L2,f2,xr,936,(255,36,28))
+txt(L1,f1,xr-6,640,(255,255,255)); txt(L2,f2,xr,928,(255,36,28))
 im.resize((1280,720),Image.LANCZOS).save(OUT,quality=94)
